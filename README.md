@@ -8,22 +8,12 @@ This project implements **HDR synthesis** by combining three exposure-bracketed 
 
 ### Key Features
 
-- **6 Model Variants**: From baseline (60GB researcher-friendly) to mobile-optimized (30-48 embed dims)
-- **Multi-Format Support**: PyTorch (.pth), ONNX (.onnx), and INT8 quantized formats
+- **6 Model Variants**: From baseline to mobile-optimized (30-48 embed dims)
+- **Multi-Format Support**: PyTorch (.pth), ONNX (.onnx)
 - **Comprehensive Benchmarking**: PSNR-L/μ, SSIM-L/μ metrics with automatic result export (CSV, JSON, HTML)
 - **Remote Inference Server**: FastAPI-based HDR service with ONNX Runtime backend
 - **Mobile-First Android App**: Kotlin + Jetpack Compose with on-device ONNX inference
 - **Production-Ready**: Modular architecture, centralized configuration (YAML registry), base64 network protocol
-
-### Tech Stack
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **ML Framework** | PyTorch → ONNX Runtime | Model training, optimization, inference |
-| **Server** | FastAPI + uvicorn | Remote inference API |
-| **Mobile** | Kotlin + Jetpack Compose | Android UI & on-device inference |
-| **Data Transfer** | Base64 + JSON | Network protocol for float32 arrays |
-| **Formats** | DNG, JPEG, TIFF, Radiance RGBE | Image storage and processing |
 
 ## 📂 Project Structure
 
