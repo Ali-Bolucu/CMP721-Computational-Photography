@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>HDR Benchmark Results — 20260512_004109</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    margin: 32px;
+  }
+  h1 { color: #7eb8f7; margin-bottom: 4px; }
+  .meta { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9em;
+  }
+  th {
+    background: #1a2744;
+    color: #7eb8f7;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid #2a3a6a;
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #1e1e2e;
+    white-space: nowrap;
+  }
+  tr:hover td { background: #1a1a2e; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .best {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #4ade80;
+    font-weight: bold;
+  }
+  .best-time {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #facc15;
+    font-weight: bold;
+  }
+  .ram-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #a78bfa;
+  }
+  .limit-exceeded {
+    text-align: center;
+    color: #f87171;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .model-name { font-weight: 600; color: #c0d8ff; }
+  .group-sep td {
+    padding: 4px 0;
+    background: #1a2744;
+    border: none;
+  }
+  .legend {
+    margin-top: 16px;
+    font-size: 0.8em;
+    color: #888;
+  }
+  .legend span { margin-right: 16px; }
+  .green { color: #4ade80; }
+  .yellow { color: #facc15; }
+  .purple { color: #a78bfa; }
+</style>
+</head>
+<body>
+<h1>HDR Transformer — Benchmark Results</h1>
+<p class="meta">
+  Generated: 20260512_004109 &nbsp;|&nbsp;
+  Ground Truth: <code>dataset / &lt;format&gt; / &lt;set&gt; / gt.hdr</code> &nbsp;|&nbsp;
+  Total rows: 24
+</p>
+<table>
+<thead><tr><th>Image Set</th><th>Model</th><th>Architecture</th><th>Config Diff</th><th>Process</th><th>PSNR-L ↑</th><th>PSNR-μ ↑</th><th>SSIM-L ↑</th><th>SSIM-μ ↑</th><th>Fwd (ms) ↓</th><th>E2E (ms) ↓</th><th>RAM (MB)</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">baseline</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">patch-256</td><td class="num">45.7749</td><td class="num">20.7780</td><td class="num">0.9662</td><td class="num">0.8769</td><td class="num">39152.0000</td><td class="num">39215.2000</td><td class="num ram-col">712</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">baseline</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">single</td><td class="best">57.9242</td><td class="num">49.8550</td><td class="best">0.9992</td><td class="best">0.9972</td><td class="num">33958.3000</td><td class="num">34029.4000</td><td class="num ram-col">10647</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">baseline_onnx</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">patch-256</td><td class="num">45.7749</td><td class="num">20.7780</td><td class="num">0.9662</td><td class="num">0.8769</td><td class="num">27746.2000</td><td class="num">27809.5000</td><td class="num ram-col">0</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">baseline_onnx</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">single</td><td class="best">57.9242</td><td class="num">49.8550</td><td class="best">0.9992</td><td class="best">0.9972</td><td class="num">26817.3000</td><td class="num">26883.2000</td><td class="num ram-col">11346</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e5f3a">depths333_embed30</td><td class="num">hdr_transformer_base</td><td class="num">embed_dim=30, depths=[3, 3, 3]</td><td class="num">patch-256</td><td class="num">45.3065</td><td class="num">20.7261</td><td class="num">0.9655</td><td class="num">0.8760</td><td class="num">14471.6000</td><td class="num">14529.7000</td><td class="num ram-col">199</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e5f3a">depths333_embed30</td><td class="num">hdr_transformer_base</td><td class="num">embed_dim=30, depths=[3, 3, 3]</td><td class="num">single</td><td class="num">54.5490</td><td class="num">43.3861</td><td class="num">0.9989</td><td class="num">0.9947</td><td class="num">13286.6000</td><td class="num">13354.2000</td><td class="num ram-col">7684</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #5f3b1e">depths333_embed30_onnx</td><td class="num">hdr_transformer_base</td><td class="num">embed_dim=30, depths=[3, 3, 3]</td><td class="num">patch-256</td><td class="num">45.3065</td><td class="num">20.7261</td><td class="num">0.9655</td><td class="num">0.8760</td><td class="num">11627.3000</td><td class="num">11689.9000</td><td class="num ram-col">76</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #5f3b1e">depths333_embed30_onnx</td><td class="num">hdr_transformer_base</td><td class="num">embed_dim=30, depths=[3, 3, 3]</td><td class="num">single</td><td class="num">54.5490</td><td class="num">43.3861</td><td class="num">0.9989</td><td class="num">0.9947</td><td class="num">10133.0000</td><td class="num">10198.9000</td><td class="num ram-col">8416</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e4f5f">depths444</td><td class="num">hdr_transformer_base</td><td class="num">depths=[4, 4, 4]</td><td class="num">patch-256</td><td class="num">45.4208</td><td class="num">20.6675</td><td class="num">0.9644</td><td class="num">0.8760</td><td class="num">28111.3000</td><td class="num">28172.9000</td><td class="num ram-col">456</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e4f5f">depths444</td><td class="num">hdr_transformer_base</td><td class="num">depths=[4, 4, 4]</td><td class="num">single</td><td class="num">53.7271</td><td class="num">41.8097</td><td class="num">0.9988</td><td class="num">0.9952</td><td class="num">23759.4000</td><td class="num">23828.9000</td><td class="num ram-col">10588</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">depths444_onnx</td><td class="num">hdr_transformer_base</td><td class="num">depths=[4, 4, 4]</td><td class="num">patch-256</td><td class="num">45.4208</td><td class="num">20.6675</td><td class="num">0.9644</td><td class="num">0.8760</td><td class="num">19464.7000</td><td class="num">19526.7000</td><td class="num ram-col">2</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">depths444_onnx</td><td class="num">hdr_transformer_base</td><td class="num">depths=[4, 4, 4]</td><td class="num">single</td><td class="num">53.7271</td><td class="num">41.8096</td><td class="num">0.9988</td><td class="num">0.9952</td><td class="num">18705.7000</td><td class="num">18778.0000</td><td class="num ram-col">11313</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">mobile_depths333_embed30_numhead222</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]</td><td class="num">patch-256</td><td class="num">41.8930</td><td class="num">20.2470</td><td class="num">0.9564</td><td class="num">0.8535</td><td class="num">7856.1000</td><td class="num">7919.4000</td><td class="num ram-col">161</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">mobile_depths333_embed30_numhead222</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]</td><td class="num">single</td><td class="num">43.8400</td><td class="num">33.3675</td><td class="num">0.9918</td><td class="num">0.9672</td><td class="num">10247.8000</td><td class="num">10311.9000</td><td class="num ram-col">4749</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e5f3a">mobile_depths333_embed30_numhead222_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]</td><td class="num">patch-256</td><td class="num">41.8930</td><td class="num">20.2470</td><td class="num">0.9564</td><td class="num">0.8535</td><td class="best-time">6041.5000</td><td class="best-time">6104.5000</td><td class="num ram-col">10</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e5f3a">mobile_depths333_embed30_numhead222_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]</td><td class="num">single</td><td class="num">43.8400</td><td class="num">33.3675</td><td class="num">0.9918</td><td class="num">0.9672</td><td class="num">6789.9000</td><td class="num">6859.2000</td><td class="num ram-col">5823</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #5f3b1e">mobile_depths333_embed48_numhead333</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]</td><td class="num">patch-256</td><td class="num">45.4926</td><td class="num">20.6958</td><td class="num">0.9652</td><td class="num">0.8763</td><td class="num">12417.5000</td><td class="num">12475.4000</td><td class="num ram-col">364</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #5f3b1e">mobile_depths333_embed48_numhead333</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]</td><td class="num">single</td><td class="num">55.8980</td><td class="num">47.1899</td><td class="num">0.9991</td><td class="num">0.9966</td><td class="num">13803.2000</td><td class="num">13870.0000</td><td class="num ram-col">6922</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e4f5f">mobile_depths333_embed48_numhead333_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]</td><td class="num">patch-256</td><td class="num">45.4929</td><td class="num">20.6958</td><td class="num">0.9652</td><td class="num">0.8763</td><td class="num">8562.0000</td><td class="num">8624.7000</td><td class="num ram-col">0</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e4f5f">mobile_depths333_embed48_numhead333_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]</td><td class="num">single</td><td class="num">55.8975</td><td class="num">47.1897</td><td class="num">0.9991</td><td class="num">0.9966</td><td class="num">10352.8000</td><td class="num">10420.3000</td><td class="num ram-col">7278</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">mobile_depths444_embed48</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[4, 4, 4]</td><td class="num">patch-256</td><td class="num">45.5294</td><td class="num">20.7953</td><td class="num">0.9661</td><td class="num">0.8774</td><td class="num">25032.8000</td><td class="num">25090.1000</td><td class="num ram-col">416</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">mobile_depths444_embed48</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[4, 4, 4]</td><td class="num">single</td><td class="num">57.4162</td><td class="num">50.1796</td><td class="best">0.9992</td><td class="best">0.9972</td><td class="num">21280.4000</td><td class="num">21341.8000</td><td class="num ram-col">9388</td></tr><tr class="group-sep"><td colspan="12"></td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">mobile_depths444_embed48_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[4, 4, 4]</td><td class="num">patch-256</td><td class="num">45.5295</td><td class="num">20.7953</td><td class="num">0.9661</td><td class="num">0.8774</td><td class="num">21325.1000</td><td class="num">21387.1000</td><td class="num ram-col">0</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #3b1e5f">mobile_depths444_embed48_onnx</td><td class="num">hdr_transformer_mobile</td><td class="num">embed_dim=48, depths=[4, 4, 4]</td><td class="num">single</td><td class="num">57.4130</td><td class="best">50.1880</td><td class="best">0.9992</td><td class="best">0.9972</td><td class="num">17407.7000</td><td class="num">17477.4000</td><td class="num ram-col">9572</td></tr>
+</tbody>
+</table>
+<p class="legend">
+  <span class="green">■ Green</span> = best value in column (higher is better for PSNR/SSIM) &nbsp;
+  <span class="yellow">■ Yellow</span> = fastest inference time &nbsp;
+  <span class="purple">■ Purple</span> = RAM usage (measured or estimated) &nbsp;
+  <span style="color:#f87171">■ Red italic</span> = limit exceeded (not run)
+</p>
+</body>
+</html>

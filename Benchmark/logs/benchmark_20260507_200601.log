@@ -1,0 +1,1736 @@
+[INFO] Running Benchmark...
+
+======================================================
+[INFO] Step 1: Preprocessing
+===================================================== 
+
+[INFO] Loaded benchmark_config.yaml
+[INFO] Loaded format_config.yaml
+[INFO] Loaded model_registry.yaml
+
+======================================================
+[INFO] Step 2: Loading Models
+=====================================================
+
+baseline
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths444
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths333_embed30
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed30_numhead222
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed48_numhead333
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths444_embed48
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+
+[INFO] All 12 variant(s) ready!
+
+[INFO] Testing Model Loading...
+[DEBUG] [✓] baseline (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths444 (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths333_embed30 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed30_numhead222 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed48_numhead333 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths444_embed48 (PyTorch): Model loaded successfully
+
+======================================================
+[INFO] Step 3: Loading Dataset
+=====================================================
+
+[INFO] Validating Dataset Structure...
+
+TIF
+  └─ [✓] 1                    | (✓) images: 3 | (✓) exposure: [src: txt] [0, 2, 4]
+
+JPEG
+  ├─ [✓] BALI-TUKAD-CEPUNG-WATERFALL | (✓) images: 3 | (✓) exposure: [src: txt] [-3, 0, 2]
+  ├─ [✓] CEVENNES-LANDSCAPE   | (✓) images: 3 | (✓) exposure: [src: txt] [-1.5, 0, 1.5]
+  ├─ [✓] CINQUE-TERRE-MANAROLA | (✓) images: 3 | (✓) exposure: [src: txt] [-2, 0, 2]
+  ├─ [✓] COVE-POINT-LIGHTHOUSE | (✓) images: 3 | (✓) exposure: [src: txt] [-2, 0, 2]
+  ├─ [✓] HARTSFIELD-MANOR-LOUNGE | (✓) images: 3 | (✓) exposure: [src: txt] [-2, 0, 2]
+  ├─ [✓] LADAKH-RAMBIR-POR-VALLEY | (✓) images: 3 | (✓) exposure: [src: metadata] [0, 2, 4]
+  └─ [✓] VENICE-GRAND-CANAL   | (✓) images: 3 | (✓) exposure: [src: txt] [-2, 0, 2]
+
+DNG
+  └─ [✗] Image set klasörü bulunamadı
+
+[INFO] Dataset validation passed! ✓
+
+======================================================
+[INFO] Step 4: Testing Model Inference
+=====================================================
+
+[INFO] Inference Method    : BOTH
+[INFO] Patch Sizes         : [256]  Overlap: 32px
+[INFO] Histogram Matching  : ENABLED
+[INFO] Tonemapped JPG      : ENABLED (gamma={TM_GAMMA}, exp={TM_EXPO})
+[INFO] 8 gecerli dataset bulundu
+
+
+======================================================
+[DATASET] tif/1
+======================================================
+    Exposure ordering: ['0.000000', '2.000000', '4.000000']
+  [LOAD] Loading images...
+    - 1.tif: (929, 1464, 3) (W=1464, H=929)
+    - 2.tif: (929, 1464, 3) (W=1464, H=929)
+    - 3.tif: (929, 1464, 3) (W=1464, H=929)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 1464x929  ->  Padded: 1464x936 (8-aligned)
+    - Image 1: padded (top=3, bottom=4, left=0, right=0)
+    - Image 2: padded (top=3, bottom=4, left=0, right=0)
+    - Image 3: padded (top=3, bottom=4, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 1464x929  ->  Padded: 1536x1024 (256-aligned)
+    - Image 1: padded (top=47, bottom=48, left=36, right=36)
+    - Image 2: padded (top=47, bottom=48, left=36, right=36)
+    - Image 3: padded (top=47, bottom=48, left=36, right=36)
+    Total patches: 31 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 29758.0 ms
+  [✓] single  1464x929  range: [0.000, 0.999]  (forward: 29758 ms | e2e: 29817 ms)  RAM: 9726.6 MB
+  [SAVED] result/tif/1/baseline/output_single.hdr
+  [SAVED] result/tif/1/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1187.1 ms
+    [GLOBAL REF] Done in 1187.1 ms  range: [0.000, 0.974]
+    Running 31 patches through model...
+    Total patch inference time: 37022.3 ms
+    [PATCH OUT]  range: [0.000, 0.999]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 38209 ms | e2e: 38266 ms)  RAM: 602.1 MB
+  [SAVED] result/tif/1/baseline/output_patch256.hdr
+  [SAVED] result/tif/1/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 21447.0 ms
+  [✓] single  1464x929  range: [0.000, 0.992]  (forward: 21447 ms | e2e: 21505 ms)  RAM: 9667.2 MB
+  [SAVED] result/tif/1/depths444/output_single.hdr
+  [SAVED] result/tif/1/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 888.6 ms
+    [GLOBAL REF] Done in 888.6 ms  range: [0.000, 0.967]
+    Running 31 patches through model...
+    Total patch inference time: 26314.0 ms
+    [PATCH OUT]  range: [0.000, 0.992]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 27203 ms | e2e: 27259 ms)  RAM: 341.1 MB
+  [SAVED] result/tif/1/depths444/output_patch256.hdr
+  [SAVED] result/tif/1/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 12040.6 ms
+  [✓] single  1464x929  range: [0.000, 0.951]  (forward: 12041 ms | e2e: 12095 ms)  RAM: 6772.8 MB
+  [SAVED] result/tif/1/depths333_embed30/output_single.hdr
+  [SAVED] result/tif/1/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 468.6 ms
+    [GLOBAL REF] Done in 468.6 ms  range: [0.000, 0.918]
+    Running 31 patches through model...
+    Total patch inference time: 14150.6 ms
+    [PATCH OUT]  range: [0.000, 0.951]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 14619 ms | e2e: 14675 ms)  RAM: 215.4 MB
+  [SAVED] result/tif/1/depths333_embed30/output_patch256.hdr
+  [SAVED] result/tif/1/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 9437.5 ms
+  [✓] single  1464x929  range: [0.000, 0.850]  (forward: 9438 ms | e2e: 9495 ms)  RAM: 4301.4 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 197.6 ms
+    [GLOBAL REF] Done in 197.6 ms  range: [0.000, 0.762]
+    Running 31 patches through model...
+    Total patch inference time: 6178.0 ms
+    [PATCH OUT]  range: [0.000, 0.852]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 6376 ms | e2e: 6439 ms)  RAM: 47.1 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 12893.1 ms
+  [✓] single  1464x929  range: [0.000, 0.998]  (forward: 12893 ms | e2e: 12949 ms)  RAM: 6456.4 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 420.1 ms
+    [GLOBAL REF] Done in 420.1 ms  range: [0.000, 0.975]
+    Running 31 patches through model...
+    Total patch inference time: 12200.7 ms
+    [PATCH OUT]  range: [0.000, 0.998]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 12621 ms | e2e: 12677 ms)  RAM: 337.6 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 936, 1464], x2=[1, 6, 936, 1464], x3=[1, 6, 936, 1464]
+    Output tensor: [1, 3, 936, 1464]
+    Inference time: 19692.5 ms
+  [✓] single  1464x929  range: [0.000, 0.997]  (forward: 19693 ms | e2e: 19746 ms)  RAM: 8565.1 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 729.0 ms
+    [GLOBAL REF] Done in 729.0 ms  range: [0.000, 0.963]
+    Running 31 patches through model...
+    Total patch inference time: 22040.6 ms
+    [PATCH OUT]  range: [0.000, 0.998]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1464x929  range: [0.004, 0.998]  (forward: 22770 ms | e2e: 22828 ms)  RAM: 251.9 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 1464x929  Exposures: ['0.000000', '2.000000', '4.000000'] (from txt)
+  [SAVED] Metadata -> dataset/tif/1/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Bali-Tukad-Cepung-Waterfall
+======================================================
+    Exposure ordering: ['-3.000000', '0.000000', '2.000000']
+  [LOAD] Loading images...
+    - 1.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 2.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 3.jpg: (1333, 2000, 3) (W=2000, H=1333)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1333  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=1, bottom=2, left=0, right=0)
+    - Image 2: padded (top=1, bottom=2, left=0, right=0)
+    - Image 3: padded (top=1, bottom=2, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1333  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=101, bottom=102, left=24, right=24)
+    - Image 2: padded (top=101, bottom=102, left=24, right=24)
+    - Image 3: padded (top=101, bottom=102, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 70043.0 ms
+  [✓] single  2000x1333  range: [0.000, 1.000]  (forward: 70043 ms | e2e: 70182 ms)  RAM: 18875.1 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/baseline/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1040.1 ms
+    [GLOBAL REF] Done in 1040.1 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 72312.7 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 73353 ms | e2e: 73465 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 45639.0 ms
+  [✓] single  2000x1333  range: [0.000, 0.996]  (forward: 45639 ms | e2e: 45755 ms)  RAM: 18804.1 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths444/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 931.0 ms
+    [GLOBAL REF] Done in 931.0 ms  range: [0.000, 0.993]
+    Running 64 patches through model...
+    Total patch inference time: 55765.9 ms
+    [PATCH OUT]  range: [0.000, 0.996]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 56697 ms | e2e: 56818 ms)  RAM: 338.7 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25417.3 ms
+  [✓] single  2000x1333  range: [0.000, 0.987]  (forward: 25417 ms | e2e: 25541 ms)  RAM: 13469.2 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 499.6 ms
+    [GLOBAL REF] Done in 499.6 ms  range: [0.000, 0.974]
+    Running 64 patches through model...
+    Total patch inference time: 31093.5 ms
+    [PATCH OUT]  range: [0.000, 0.981]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 31593 ms | e2e: 31707 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 19631.4 ms
+  [✓] single  2000x1333  range: [0.000, 0.944]  (forward: 19631 ms | e2e: 19749 ms)  RAM: 8412.7 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 174.8 ms
+    [GLOBAL REF] Done in 174.8 ms  range: [0.000, 0.920]
+    Running 64 patches through model...
+    Total patch inference time: 10733.2 ms
+    [PATCH OUT]  range: [0.000, 0.943]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 10908 ms | e2e: 11023 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25884.4 ms
+  [✓] single  2000x1333  range: [0.000, 0.994]  (forward: 25884 ms | e2e: 26006 ms)  RAM: 12603.5 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 306.3 ms
+    [GLOBAL REF] Done in 306.3 ms  range: [0.000, 0.986]
+    Running 64 patches through model...
+    Total patch inference time: 19919.0 ms
+    [PATCH OUT]  range: [0.000, 0.986]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 20225 ms | e2e: 20340 ms)  RAM: 58.2 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 39616.6 ms
+  [✓] single  2000x1333  range: [0.000, 0.949]  (forward: 39617 ms | e2e: 39734 ms)  RAM: 16366.0 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 741.8 ms
+    [GLOBAL REF] Done in 741.8 ms  range: [0.000, 0.904]
+    Running 64 patches through model...
+    Total patch inference time: 49295.1 ms
+    [PATCH OUT]  range: [0.000, 0.967]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 50037 ms | e2e: 50154 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Bali-Tukad-Cepung-Waterfall/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1333  Exposures: ['-3.000000', '0.000000', '2.000000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Bali-Tukad-Cepung-Waterfall/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Cevennes-Landscape
+======================================================
+    Exposure ordering: ['-1.500000', '0.000000', '1.500000']
+  [LOAD] Loading images...
+    - 1.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 2.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 3.jpg: (1333, 2000, 3) (W=2000, H=1333)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1333  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=1, bottom=2, left=0, right=0)
+    - Image 2: padded (top=1, bottom=2, left=0, right=0)
+    - Image 3: padded (top=1, bottom=2, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1333  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=101, bottom=102, left=24, right=24)
+    - Image 2: padded (top=101, bottom=102, left=24, right=24)
+    - Image 3: padded (top=101, bottom=102, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 66287.5 ms
+  [✓] single  2000x1333  range: [0.000, 1.000]  (forward: 66287 ms | e2e: 66410 ms)  RAM: 18816.1 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/baseline/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1380.2 ms
+    [GLOBAL REF] Done in 1380.2 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 85904.6 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 87285 ms | e2e: 87406 ms)  RAM: 388.4 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 44698.5 ms
+  [✓] single  2000x1333  range: [0.000, 0.993]  (forward: 44698 ms | e2e: 44820 ms)  RAM: 18852.8 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/depths444/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 890.0 ms
+    [GLOBAL REF] Done in 890.0 ms  range: [0.000, 0.992]
+    Running 64 patches through model...
+    Total patch inference time: 56777.9 ms
+    [PATCH OUT]  range: [0.000, 0.993]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 57668 ms | e2e: 57785 ms)  RAM: 374.0 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25369.2 ms
+  [✓] single  2000x1333  range: [0.000, 0.971]  (forward: 25369 ms | e2e: 25490 ms)  RAM: 13555.4 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 486.6 ms
+    [GLOBAL REF] Done in 486.6 ms  range: [0.000, 0.968]
+    Running 64 patches through model...
+    Total patch inference time: 29918.2 ms
+    [PATCH OUT]  range: [0.000, 0.970]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 30405 ms | e2e: 30524 ms)  RAM: 191.8 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 19642.2 ms
+  [✓] single  2000x1333  range: [0.000, 0.827]  (forward: 19642 ms | e2e: 19761 ms)  RAM: 8346.7 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 185.1 ms
+    [GLOBAL REF] Done in 185.1 ms  range: [0.000, 0.782]
+    Running 64 patches through model...
+    Total patch inference time: 11902.4 ms
+    [PATCH OUT]  range: [0.000, 0.827]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 12087 ms | e2e: 12214 ms)  RAM: 8.0 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 26749.4 ms
+  [✓] single  2000x1333  range: [0.000, 0.990]  (forward: 26749 ms | e2e: 26868 ms)  RAM: 12833.9 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 408.6 ms
+    [GLOBAL REF] Done in 408.6 ms  range: [0.000, 0.987]
+    Running 64 patches through model...
+    Total patch inference time: 25324.1 ms
+    [PATCH OUT]  range: [0.000, 0.990]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 25733 ms | e2e: 25849 ms)  RAM: 169.5 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 40248.9 ms
+  [✓] single  2000x1333  range: [0.000, 0.778]  (forward: 40249 ms | e2e: 40375 ms)  RAM: 16768.4 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 789.1 ms
+    [GLOBAL REF] Done in 789.1 ms  range: [0.000, 0.767]
+    Running 64 patches through model...
+    Total patch inference time: 48977.9 ms
+    [PATCH OUT]  range: [0.000, 0.762]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 49767 ms | e2e: 49892 ms)  RAM: 285.4 MB
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Cevennes-Landscape/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1333  Exposures: ['-1.500000', '0.000000', '1.500000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Cevennes-Landscape/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Cinque-Terre-Manarola
+======================================================
+    Exposure ordering: ['-2.00000', '0.000000', '2.00000']
+  [LOAD] Loading images...
+    - 1.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 2.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 3.jpg: (1333, 2000, 3) (W=2000, H=1333)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1333  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=1, bottom=2, left=0, right=0)
+    - Image 2: padded (top=1, bottom=2, left=0, right=0)
+    - Image 3: padded (top=1, bottom=2, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1333  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=101, bottom=102, left=24, right=24)
+    - Image 2: padded (top=101, bottom=102, left=24, right=24)
+    - Image 3: padded (top=101, bottom=102, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 63643.6 ms
+  [✓] single  2000x1333  range: [0.000, 1.000]  (forward: 63644 ms | e2e: 63755 ms)  RAM: 18867.8 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/baseline/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1258.7 ms
+    [GLOBAL REF] Done in 1258.7 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 77419.8 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 78679 ms | e2e: 78793 ms)  RAM: 282.2 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 42425.8 ms
+  [✓] single  2000x1333  range: [0.000, 0.998]  (forward: 42426 ms | e2e: 42541 ms)  RAM: 18818.1 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths444/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 890.0 ms
+    [GLOBAL REF] Done in 890.0 ms  range: [0.000, 0.995]
+    Running 64 patches through model...
+    Total patch inference time: 53150.8 ms
+    [PATCH OUT]  range: [0.000, 0.997]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 54041 ms | e2e: 54154 ms)  RAM: 228.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 23199.9 ms
+  [✓] single  2000x1333  range: [0.000, 0.998]  (forward: 23200 ms | e2e: 23311 ms)  RAM: 13553.8 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 507.7 ms
+    [GLOBAL REF] Done in 507.7 ms  range: [0.000, 0.958]
+    Running 64 patches through model...
+    Total patch inference time: 30301.1 ms
+    [PATCH OUT]  range: [0.000, 0.998]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 30809 ms | e2e: 30917 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 18792.0 ms
+  [✓] single  2000x1333  range: [0.000, 0.849]  (forward: 18792 ms | e2e: 18906 ms)  RAM: 8416.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 183.9 ms
+    [GLOBAL REF] Done in 183.9 ms  range: [0.000, 0.845]
+    Running 64 patches through model...
+    Total patch inference time: 11138.3 ms
+    [PATCH OUT]  range: [0.000, 0.849]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 11322 ms | e2e: 11433 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25227.3 ms
+  [✓] single  2000x1333  range: [0.000, 0.996]  (forward: 25227 ms | e2e: 25345 ms)  RAM: 12453.3 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 345.7 ms
+    [GLOBAL REF] Done in 345.7 ms  range: [0.000, 0.995]
+    Running 64 patches through model...
+    Total patch inference time: 23967.9 ms
+    [PATCH OUT]  range: [0.000, 0.996]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 24314 ms | e2e: 24426 ms)  RAM: 96.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 38518.2 ms
+  [✓] single  2000x1333  range: [0.000, 0.972]  (forward: 38518 ms | e2e: 38643 ms)  RAM: 16782.8 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 757.1 ms
+    [GLOBAL REF] Done in 757.1 ms  range: [0.000, 0.923]
+    Running 64 patches through model...
+    Total patch inference time: 47330.1 ms
+    [PATCH OUT]  range: [0.000, 0.971]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 48087 ms | e2e: 48198 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Cinque-Terre-Manarola/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1333  Exposures: ['-2.00000', '0.000000', '2.00000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Cinque-Terre-Manarola/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Cove-Point-Lighthouse
+======================================================
+    Exposure ordering: ['-2.00000', '0.000000', '2.00000']
+  [LOAD] Loading images...
+    - 1.jpg: (1331, 2000, 3) (W=2000, H=1331)
+    - 2.jpg: (1331, 2000, 3) (W=2000, H=1331)
+    - 3.jpg: (1331, 2000, 3) (W=2000, H=1331)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1331  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=2, bottom=3, left=0, right=0)
+    - Image 2: padded (top=2, bottom=3, left=0, right=0)
+    - Image 3: padded (top=2, bottom=3, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1331  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=102, bottom=103, left=24, right=24)
+    - Image 2: padded (top=102, bottom=103, left=24, right=24)
+    - Image 3: padded (top=102, bottom=103, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 63296.6 ms
+  [✓] single  2000x1331  range: [0.000, 1.000]  (forward: 63297 ms | e2e: 63413 ms)  RAM: 18870.1 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/baseline/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1310.1 ms
+    [GLOBAL REF] Done in 1310.1 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 83064.5 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1331  range: [0.002, 0.998]  (forward: 84375 ms | e2e: 84492 ms)  RAM: 300.1 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 43252.6 ms
+  [✓] single  2000x1331  range: [0.000, 0.998]  (forward: 43253 ms | e2e: 43372 ms)  RAM: 18871.0 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths444/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 976.9 ms
+    [GLOBAL REF] Done in 976.9 ms  range: [0.000, 0.994]
+    Running 64 patches through model...
+    Total patch inference time: 58308.8 ms
+    [PATCH OUT]  range: [0.000, 0.992]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  2000x1331  range: [0.004, 0.998]  (forward: 59286 ms | e2e: 59404 ms)  RAM: 250.5 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 24294.6 ms
+  [✓] single  2000x1331  range: [0.000, 0.991]  (forward: 24295 ms | e2e: 24413 ms)  RAM: 13603.3 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 505.1 ms
+    [GLOBAL REF] Done in 505.1 ms  range: [0.000, 0.979]
+    Running 64 patches through model...
+    Total patch inference time: 32434.4 ms
+    [PATCH OUT]  range: [0.000, 0.984]
+    [MATCHED]    After matching:  range: [0.005, 0.998]
+  [✓] patch256  2000x1331  range: [0.005, 0.998]  (forward: 32940 ms | e2e: 33055 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 18732.6 ms
+  [✓] single  2000x1331  range: [0.000, 0.946]  (forward: 18733 ms | e2e: 18851 ms)  RAM: 8129.3 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 183.1 ms
+    [GLOBAL REF] Done in 183.1 ms  range: [0.000, 0.864]
+    Running 64 patches through model...
+    Total patch inference time: 11157.5 ms
+    [PATCH OUT]  range: [0.000, 0.945]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1331  range: [0.002, 0.998]  (forward: 11341 ms | e2e: 11455 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25334.3 ms
+  [✓] single  2000x1331  range: [0.000, 0.993]  (forward: 25334 ms | e2e: 25451 ms)  RAM: 12846.1 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 313.3 ms
+    [GLOBAL REF] Done in 313.3 ms  range: [0.000, 0.948]
+    Running 64 patches through model...
+    Total patch inference time: 22070.9 ms
+    [PATCH OUT]  range: [0.000, 0.993]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1331  range: [0.003, 0.998]  (forward: 22384 ms | e2e: 22500 ms)  RAM: 96.0 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 45900.6 ms
+  [✓] single  2000x1331  range: [0.000, 0.977]  (forward: 45901 ms | e2e: 46025 ms)  RAM: 16751.4 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 812.3 ms
+    [GLOBAL REF] Done in 812.3 ms  range: [0.000, 0.928]
+    Running 64 patches through model...
+    Total patch inference time: 49244.3 ms
+    [PATCH OUT]  range: [0.000, 0.979]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1331  range: [0.003, 0.998]  (forward: 50057 ms | e2e: 50176 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Cove-Point-Lighthouse/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1331  Exposures: ['-2.00000', '0.000000', '2.00000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Cove-Point-Lighthouse/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Hartsfield-Manor-Lounge
+======================================================
+    Exposure ordering: ['-2.00000', '0.000000', '2.00000']
+  [LOAD] Loading images...
+    - 1.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 2.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 3.jpg: (1333, 2000, 3) (W=2000, H=1333)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1333  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=1, bottom=2, left=0, right=0)
+    - Image 2: padded (top=1, bottom=2, left=0, right=0)
+    - Image 3: padded (top=1, bottom=2, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1333  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=101, bottom=102, left=24, right=24)
+    - Image 2: padded (top=101, bottom=102, left=24, right=24)
+    - Image 3: padded (top=101, bottom=102, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 63735.1 ms
+  [✓] single  2000x1333  range: [0.000, 1.000]  (forward: 63735 ms | e2e: 63859 ms)  RAM: 18876.9 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/baseline/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1525.2 ms
+    [GLOBAL REF] Done in 1525.2 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 78380.6 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 79906 ms | e2e: 80041 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 46776.8 ms
+  [✓] single  2000x1333  range: [0.000, 0.996]  (forward: 46777 ms | e2e: 46920 ms)  RAM: 18856.3 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths444/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 896.6 ms
+    [GLOBAL REF] Done in 896.6 ms  range: [0.000, 0.989]
+    Running 64 patches through model...
+    Total patch inference time: 58549.4 ms
+    [PATCH OUT]  range: [0.000, 0.996]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 59446 ms | e2e: 59568 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25026.8 ms
+  [✓] single  2000x1333  range: [0.000, 0.981]  (forward: 25027 ms | e2e: 25145 ms)  RAM: 13578.8 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 524.3 ms
+    [GLOBAL REF] Done in 524.3 ms  range: [0.000, 0.970]
+    Running 64 patches through model...
+    Total patch inference time: 34354.5 ms
+    [PATCH OUT]  range: [0.000, 0.981]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 34879 ms | e2e: 35001 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 20023.2 ms
+  [✓] single  2000x1333  range: [0.000, 0.948]  (forward: 20023 ms | e2e: 20152 ms)  RAM: 8446.2 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 198.9 ms
+    [GLOBAL REF] Done in 198.9 ms  range: [0.000, 0.947]
+    Running 64 patches through model...
+    Total patch inference time: 12532.6 ms
+    [PATCH OUT]  range: [0.000, 0.948]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 12731 ms | e2e: 12861 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 27210.6 ms
+  [✓] single  2000x1333  range: [0.000, 0.987]  (forward: 27211 ms | e2e: 27346 ms)  RAM: 12855.7 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 311.2 ms
+    [GLOBAL REF] Done in 311.2 ms  range: [0.000, 0.980]
+    Running 64 patches through model...
+    Total patch inference time: 19331.6 ms
+    [PATCH OUT]  range: [0.000, 0.987]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 19643 ms | e2e: 19771 ms)  RAM: 48.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 42113.9 ms
+  [✓] single  2000x1333  range: [0.000, 0.958]  (forward: 42114 ms | e2e: 42242 ms)  RAM: 16787.1 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 839.5 ms
+    [GLOBAL REF] Done in 839.5 ms  range: [0.000, 0.947]
+    Running 64 patches through model...
+    Total patch inference time: 49060.0 ms
+    [PATCH OUT]  range: [0.000, 0.952]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 49899 ms | e2e: 50029 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Hartsfield-Manor-Lounge/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1333  Exposures: ['-2.00000', '0.000000', '2.00000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Hartsfield-Manor-Lounge/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Ladakh-Rambir-Por-Valley
+======================================================
+    Exposure ordering: ['0.000000', '2.000000', '4.000000']
+  [LOAD] Loading images...
+    - 1.jpg: (1335, 2000, 3) (W=2000, H=1335)
+    - 2.jpg: (1335, 2000, 3) (W=2000, H=1335)
+    - 3.jpg: (1335, 2000, 3) (W=2000, H=1335)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1335  ->  Padded: 2000x1336 (8-aligned)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1335  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=100, bottom=101, left=24, right=24)
+    - Image 2: padded (top=100, bottom=101, left=24, right=24)
+    - Image 3: padded (top=100, bottom=101, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 64282.2 ms
+  [✓] single  2000x1335  range: [0.000, 0.478]  (forward: 64282 ms | e2e: 64399 ms)  RAM: 18825.1 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/baseline/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1345.4 ms
+    [GLOBAL REF] Done in 1345.4 ms  range: [0.000, 0.482]
+    Running 64 patches through model...
+    Total patch inference time: 80831.6 ms
+    [PATCH OUT]  range: [0.000, 0.475]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1335  range: [0.003, 0.998]  (forward: 82177 ms | e2e: 82299 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 45088.4 ms
+  [✓] single  2000x1335  range: [0.000, 0.635]  (forward: 45088 ms | e2e: 45204 ms)  RAM: 18877.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths444/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 988.2 ms
+    [GLOBAL REF] Done in 988.2 ms  range: [0.000, 0.597]
+    Running 64 patches through model...
+    Total patch inference time: 59593.9 ms
+    [PATCH OUT]  range: [0.000, 0.635]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1335  range: [0.003, 0.998]  (forward: 60582 ms | e2e: 60700 ms)  RAM: 193.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 27580.7 ms
+  [✓] single  2000x1335  range: [0.000, 0.598]  (forward: 27581 ms | e2e: 27701 ms)  RAM: 13671.1 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 566.9 ms
+    [GLOBAL REF] Done in 566.9 ms  range: [0.000, 0.570]
+    Running 64 patches through model...
+    Total patch inference time: 36486.7 ms
+    [PATCH OUT]  range: [0.000, 0.599]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1335  range: [0.003, 0.998]  (forward: 37054 ms | e2e: 37171 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 21142.1 ms
+  [✓] single  2000x1335  range: [0.000, 0.545]  (forward: 21142 ms | e2e: 21265 ms)  RAM: 8455.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 239.6 ms
+    [GLOBAL REF] Done in 239.6 ms  range: [0.000, 0.467]
+    Running 64 patches through model...
+    Total patch inference time: 12728.0 ms
+    [PATCH OUT]  range: [0.000, 0.545]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1335  range: [0.002, 0.998]  (forward: 12968 ms | e2e: 13089 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 26245.2 ms
+  [✓] single  2000x1335  range: [0.000, 0.619]  (forward: 26245 ms | e2e: 26365 ms)  RAM: 12804.3 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 360.7 ms
+    [GLOBAL REF] Done in 360.7 ms  range: [0.000, 0.644]
+    Running 64 patches through model...
+    Total patch inference time: 21180.8 ms
+    [PATCH OUT]  range: [0.000, 0.652]
+    [MATCHED]    After matching:  range: [0.005, 0.998]
+  [✓] patch256  2000x1335  range: [0.005, 0.998]  (forward: 21542 ms | e2e: 21659 ms)  RAM: 91.7 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 38880.9 ms
+  [✓] single  2000x1335  range: [0.000, 0.578]  (forward: 38881 ms | e2e: 38995 ms)  RAM: 16797.4 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 861.9 ms
+    [GLOBAL REF] Done in 861.9 ms  range: [0.000, 0.594]
+    Running 64 patches through model...
+    Total patch inference time: 47992.1 ms
+    [PATCH OUT]  range: [0.000, 0.586]
+    [MATCHED]    After matching:  range: [0.005, 0.998]
+  [✓] patch256  2000x1335  range: [0.005, 0.998]  (forward: 48854 ms | e2e: 48971 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Ladakh-Rambir-Por-Valley/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1335  Exposures: ['0.000000', '2.000000', '4.000000'] (from metadata)
+  [SAVED] Metadata -> dataset/jpeg/Ladakh-Rambir-Por-Valley/inference_metadata.json
+
+======================================================
+[DATASET] jpeg/Venice-Grand-Canal
+======================================================
+    Exposure ordering: ['-2.00000', '0.000000', '2.00000']
+  [LOAD] Loading images...
+    - 1.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 2.jpg: (1333, 2000, 3) (W=2000, H=1333)
+    - 3.jpg: (1333, 2000, 3) (W=2000, H=1333)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 2000x1333  ->  Padded: 2000x1336 (8-aligned)
+    - Image 1: padded (top=1, bottom=2, left=0, right=0)
+    - Image 2: padded (top=1, bottom=2, left=0, right=0)
+    - Image 3: padded (top=1, bottom=2, left=0, right=0)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 2000x1333  ->  Padded: 2048x1536 (256-aligned)
+    - Image 1: padded (top=101, bottom=102, left=24, right=24)
+    - Image 2: padded (top=101, bottom=102, left=24, right=24)
+    - Image 3: padded (top=101, bottom=102, left=24, right=24)
+    Total patches: 64 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 64587.1 ms
+  [✓] single  2000x1333  range: [0.000, 1.000]  (forward: 64587 ms | e2e: 64708 ms)  RAM: 18848.1 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/baseline/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1361.7 ms
+    [GLOBAL REF] Done in 1361.7 ms  range: [0.000, 1.000]
+    Running 64 patches through model...
+    Total patch inference time: 85058.4 ms
+    [PATCH OUT]  range: [0.000, 1.000]
+    [MATCHED]    After matching:  range: [0.002, 0.998]
+  [✓] patch256  2000x1333  range: [0.002, 0.998]  (forward: 86420 ms | e2e: 86546 ms)  RAM: 240.0 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/baseline/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444
+  [✓] Model yuklendi: depths444 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 46895.4 ms
+  [✓] single  2000x1333  range: [0.000, 0.997]  (forward: 46895 ms | e2e: 47022 ms)  RAM: 18860.5 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths444/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 851.9 ms
+    [GLOBAL REF] Done in 851.9 ms  range: [0.000, 0.991]
+    Running 64 patches through model...
+    Total patch inference time: 55190.7 ms
+    [PATCH OUT]  range: [0.000, 0.996]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  2000x1333  range: [0.004, 0.998]  (forward: 56043 ms | e2e: 56156 ms)  RAM: 191.8 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths444/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30
+  [✓] Model yuklendi: depths333_embed30 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 25817.0 ms
+  [✓] single  2000x1333  range: [0.000, 0.994]  (forward: 25817 ms | e2e: 25944 ms)  RAM: 13678.4 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths333_embed30/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 607.5 ms
+    [GLOBAL REF] Done in 607.5 ms  range: [0.000, 0.967]
+    Running 64 patches through model...
+    Total patch inference time: 35825.8 ms
+    [PATCH OUT]  range: [0.000, 0.994]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  2000x1333  range: [0.004, 0.998]  (forward: 36433 ms | e2e: 36559 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths333_embed30/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 19588.4 ms
+  [✓] single  2000x1333  range: [0.000, 0.866]  (forward: 19588 ms | e2e: 19719 ms)  RAM: 8266.8 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 187.4 ms
+    [GLOBAL REF] Done in 187.4 ms  range: [0.000, 0.854]
+    Running 64 patches through model...
+    Total patch inference time: 11679.3 ms
+    [PATCH OUT]  range: [0.000, 0.864]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 11867 ms | e2e: 11992 ms)  RAM: 0.0 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 26537.0 ms
+  [✓] single  2000x1333  range: [0.000, 0.987]  (forward: 26537 ms | e2e: 26663 ms)  RAM: 12868.2 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 320.6 ms
+    [GLOBAL REF] Done in 320.6 ms  range: [0.000, 0.971]
+    Running 64 patches through model...
+    Total patch inference time: 19099.4 ms
+    [PATCH OUT]  range: [0.000, 0.984]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  2000x1333  range: [0.004, 0.998]  (forward: 19420 ms | e2e: 19543 ms)  RAM: 10.2 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48
+  [✓] Model yuklendi: mobile_depths444_embed48 (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1336, 2000], x2=[1, 6, 1336, 2000], x3=[1, 6, 1336, 2000]
+    Output tensor: [1, 3, 1336, 2000]
+    Inference time: 41011.6 ms
+  [✓] single  2000x1333  range: [0.000, 0.945]  (forward: 41012 ms | e2e: 41137 ms)  RAM: 16691.6 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 811.8 ms
+    [GLOBAL REF] Done in 811.8 ms  range: [0.000, 0.929]
+    Running 64 patches through model...
+    Total patch inference time: 50927.9 ms
+    [PATCH OUT]  range: [0.000, 0.941]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  2000x1333  range: [0.003, 0.998]  (forward: 51740 ms | e2e: 51867 ms)  RAM: 192.0 MB
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/jpeg/Venice-Grand-Canal/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 2000x1333  Exposures: ['-2.00000', '0.000000', '2.00000'] (from txt)
+  [SAVED] Metadata -> dataset/jpeg/Venice-Grand-Canal/inference_metadata.json
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] jpeg/Bali-Tukad-Cepung-Waterfall
+  [GT] baseline/output_single.hdr  shape=(1333, 2000, 3)  range=[0.000, 0.996]
+  [baseline/patch-256]  PSNR-L=36.34  PSNR-μ=20.13  SSIM-L=0.9864  SSIM-μ=0.7149  forward=73353ms  e2e=73465ms  RAM=192 MB
+  [depths333_embed30/patch-256]  PSNR-L=12.70  PSNR-μ=14.73  SSIM-L=0.6196  SSIM-μ=0.7227  forward=31593ms  e2e=31707ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=12.75  PSNR-μ=16.83  SSIM-L=0.6421  SSIM-μ=0.8672  forward=25417ms  e2e=25541ms  RAM=13469 MB
+  [depths444/patch-256]  PSNR-L=10.38  PSNR-μ=15.63  SSIM-L=0.6925  SSIM-μ=0.7166  forward=56697ms  e2e=56818ms  RAM=339 MB
+  [depths444/single]  PSNR-L=10.40  PSNR-μ=17.72  SSIM-L=0.7046  SSIM-μ=0.8682  forward=45639ms  e2e=45755ms  RAM=18804 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=8.71  PSNR-μ=14.28  SSIM-L=0.7554  SSIM-μ=0.5580  forward=10908ms  e2e=11023ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=8.72  PSNR-μ=14.76  SSIM-L=0.7567  SSIM-μ=0.6875  forward=19631ms  e2e=19749ms  RAM=8413 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=10.58  PSNR-μ=16.04  SSIM-L=0.7782  SSIM-μ=0.6461  forward=20225ms  e2e=20340ms  RAM=58 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=10.61  PSNR-μ=19.97  SSIM-L=0.8006  SSIM-μ=0.9011  forward=25884ms  e2e=26006ms  RAM=12604 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=8.95  PSNR-μ=15.15  SSIM-L=0.7760  SSIM-μ=0.6379  forward=50037ms  e2e=50154ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=9.07  PSNR-μ=17.71  SSIM-L=0.7942  SSIM-μ=0.9053  forward=39617ms  e2e=39734ms  RAM=16366 MB
+[IMAGE SET] jpeg/Cevennes-Landscape
+  [GT] baseline/output_single.hdr  shape=(1333, 2000, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=28.72  PSNR-μ=27.40  SSIM-L=0.9791  SSIM-μ=0.8829  forward=87285ms  e2e=87406ms  RAM=388 MB
+  [depths333_embed30/patch-256]  PSNR-L=11.87  PSNR-μ=16.24  SSIM-L=0.6121  SSIM-μ=0.8835  forward=30405ms  e2e=30524ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=11.87  PSNR-μ=16.73  SSIM-L=0.6226  SSIM-μ=0.9055  forward=25369ms  e2e=25490ms  RAM=13555 MB
+  [depths444/patch-256]  PSNR-L=9.31  PSNR-μ=17.18  SSIM-L=0.6744  SSIM-μ=0.8815  forward=57668ms  e2e=57785ms  RAM=374 MB
+  [depths444/single]  PSNR-L=9.30  PSNR-μ=17.62  SSIM-L=0.6809  SSIM-μ=0.9181  forward=44698ms  e2e=44820ms  RAM=18853 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=7.31  PSNR-μ=15.62  SSIM-L=0.6947  SSIM-μ=0.7581  forward=12088ms  e2e=12214ms  RAM=8 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=7.32  PSNR-μ=15.71  SSIM-L=0.6983  SSIM-μ=0.8784  forward=19642ms  e2e=19761ms  RAM=8347 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=8.89  PSNR-μ=18.44  SSIM-L=0.7431  SSIM-μ=0.8304  forward=25733ms  e2e=25849ms  RAM=170 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=8.88  PSNR-μ=19.02  SSIM-L=0.7466  SSIM-μ=0.9076  forward=26749ms  e2e=26868ms  RAM=12834 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=6.49  PSNR-μ=15.81  SSIM-L=0.6718  SSIM-μ=0.8151  forward=49767ms  e2e=49892ms  RAM=285 MB
+  [mobile_depths444_embed48/single]  PSNR-L=6.49  PSNR-μ=16.05  SSIM-L=0.6745  SSIM-μ=0.9093  forward=40249ms  e2e=40375ms  RAM=16768 MB
+[IMAGE SET] jpeg/Cinque-Terre-Manarola
+  [GT] baseline/output_single.hdr  shape=(1333, 2000, 3)  range=[0.000, 0.996]
+  [baseline/patch-256]  PSNR-L=34.71  PSNR-μ=28.19  SSIM-L=0.9821  SSIM-μ=0.8818  forward=78678ms  e2e=78793ms  RAM=282 MB
+  [depths333_embed30/patch-256]  PSNR-L=13.16  PSNR-μ=14.18  SSIM-L=0.4129  SSIM-μ=0.7913  forward=30809ms  e2e=30917ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=13.47  PSNR-μ=14.59  SSIM-L=0.4358  SSIM-μ=0.8137  forward=23200ms  e2e=23311ms  RAM=13554 MB
+  [depths444/patch-256]  PSNR-L=12.05  PSNR-μ=15.87  SSIM-L=0.5078  SSIM-μ=0.7922  forward=54041ms  e2e=54154ms  RAM=228 MB
+  [depths444/single]  PSNR-L=12.31  PSNR-μ=16.29  SSIM-L=0.5256  SSIM-μ=0.8208  forward=42426ms  e2e=42541ms  RAM=18818 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=10.10  PSNR-μ=17.53  SSIM-L=0.6880  SSIM-μ=0.7418  forward=11322ms  e2e=11433ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=10.33  PSNR-μ=18.08  SSIM-L=0.7018  SSIM-μ=0.8066  forward=18792ms  e2e=18906ms  RAM=8416 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=11.04  PSNR-μ=17.39  SSIM-L=0.6116  SSIM-μ=0.7619  forward=24314ms  e2e=24426ms  RAM=96 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=11.14  PSNR-μ=17.77  SSIM-L=0.6261  SSIM-μ=0.8122  forward=25227ms  e2e=25345ms  RAM=12453 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=9.55  PSNR-μ=16.86  SSIM-L=0.6563  SSIM-μ=0.7684  forward=48087ms  e2e=48198ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=9.63  PSNR-μ=17.16  SSIM-L=0.6636  SSIM-μ=0.8291  forward=38518ms  e2e=38643ms  RAM=16783 MB
+[IMAGE SET] jpeg/Cove-Point-Lighthouse
+  [GT] baseline/output_single.hdr  shape=(1331, 2000, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=31.45  PSNR-μ=25.37  SSIM-L=0.9882  SSIM-μ=0.9057  forward=84374ms  e2e=84492ms  RAM=300 MB
+  [depths333_embed30/patch-256]  PSNR-L=8.45  PSNR-μ=16.66  SSIM-L=0.6512  SSIM-μ=0.8875  forward=32940ms  e2e=33055ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=8.49  PSNR-μ=18.12  SSIM-L=0.6718  SSIM-μ=0.9211  forward=24295ms  e2e=24413ms  RAM=13603 MB
+  [depths444/patch-256]  PSNR-L=4.96  PSNR-μ=15.18  SSIM-L=0.5263  SSIM-μ=0.8741  forward=59286ms  e2e=59404ms  RAM=250 MB
+  [depths444/single]  PSNR-L=4.97  PSNR-μ=15.99  SSIM-L=0.5412  SSIM-μ=0.9136  forward=43253ms  e2e=43372ms  RAM=18871 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=4.03  PSNR-μ=14.03  SSIM-L=0.5542  SSIM-μ=0.8101  forward=11341ms  e2e=11455ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=4.05  PSNR-μ=14.25  SSIM-L=0.5576  SSIM-μ=0.8806  forward=18733ms  e2e=18851ms  RAM=8129 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=5.08  PSNR-μ=15.78  SSIM-L=0.5900  SSIM-μ=0.8372  forward=22384ms  e2e=22500ms  RAM=96 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=5.08  PSNR-μ=16.40  SSIM-L=0.5957  SSIM-μ=0.8983  forward=25334ms  e2e=25451ms  RAM=12846 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=3.37  PSNR-μ=12.63  SSIM-L=0.4539  SSIM-μ=0.8175  forward=50057ms  e2e=50176ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=3.38  PSNR-μ=12.96  SSIM-L=0.4629  SSIM-μ=0.8884  forward=45901ms  e2e=46025ms  RAM=16751 MB
+[IMAGE SET] jpeg/Hartsfield-Manor-Lounge
+  [GT] baseline/output_single.hdr  shape=(1333, 2000, 3)  range=[0.000, 0.996]
+  [baseline/patch-256]  PSNR-L=32.23  PSNR-μ=17.41  SSIM-L=0.9647  SSIM-μ=0.7829  forward=79906ms  e2e=80041ms  RAM=192 MB
+  [depths333_embed30/patch-256]  PSNR-L=13.55  PSNR-μ=13.87  SSIM-L=0.5607  SSIM-μ=0.6860  forward=34879ms  e2e=35001ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=13.83  PSNR-μ=16.95  SSIM-L=0.6139  SSIM-μ=0.8326  forward=25027ms  e2e=25145ms  RAM=13579 MB
+  [depths444/patch-256]  PSNR-L=11.40  PSNR-μ=14.94  SSIM-L=0.6417  SSIM-μ=0.6837  forward=59446ms  e2e=59568ms  RAM=192 MB
+  [depths444/single]  PSNR-L=11.58  PSNR-μ=17.84  SSIM-L=0.6795  SSIM-μ=0.8043  forward=46777ms  e2e=46920ms  RAM=18856 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=10.43  PSNR-μ=14.47  SSIM-L=0.7212  SSIM-μ=0.6488  forward=12732ms  e2e=12861ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=10.59  PSNR-μ=16.69  SSIM-L=0.7346  SSIM-μ=0.8077  forward=20023ms  e2e=20152ms  RAM=8446 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=11.61  PSNR-μ=15.22  SSIM-L=0.7202  SSIM-μ=0.6606  forward=19643ms  e2e=19771ms  RAM=48 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=11.84  PSNR-μ=19.62  SSIM-L=0.7617  SSIM-μ=0.8505  forward=27211ms  e2e=27346ms  RAM=12856 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=10.11  PSNR-μ=14.66  SSIM-L=0.7249  SSIM-μ=0.6595  forward=49900ms  e2e=50029ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=10.29  PSNR-μ=17.71  SSIM-L=0.7553  SSIM-μ=0.8545  forward=42114ms  e2e=42242ms  RAM=16787 MB
+[IMAGE SET] jpeg/Ladakh-Rambir-Por-Valley
+  [GT] baseline/output_single.hdr  shape=(1335, 2000, 3)  range=[0.000, 0.477]
+  [baseline/patch-256]  PSNR-L=44.50  PSNR-μ=32.00  SSIM-L=0.9959  SSIM-μ=0.9525  forward=82177ms  e2e=82299ms  RAM=192 MB
+  [depths333_embed30/patch-256]  PSNR-L=28.23  PSNR-μ=31.06  SSIM-L=0.9868  SSIM-μ=0.9415  forward=37054ms  e2e=37171ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=27.90  PSNR-μ=36.69  SSIM-L=0.9807  SSIM-μ=0.9908  forward=27581ms  e2e=27701ms  RAM=13671 MB
+  [depths444/patch-256]  PSNR-L=26.63  PSNR-μ=30.72  SSIM-L=0.9845  SSIM-μ=0.9470  forward=60582ms  e2e=60700ms  RAM=193 MB
+  [depths444/single]  PSNR-L=26.59  PSNR-μ=35.98  SSIM-L=0.9789  SSIM-μ=0.9921  forward=45088ms  e2e=45204ms  RAM=18877 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=25.42  PSNR-μ=22.47  SSIM-L=0.8689  SSIM-μ=0.7540  forward=12968ms  e2e=13088ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=24.34  PSNR-μ=22.56  SSIM-L=0.8030  SSIM-μ=0.7977  forward=21142ms  e2e=21265ms  RAM=8455 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=31.57  PSNR-μ=27.62  SSIM-L=0.9780  SSIM-μ=0.9189  forward=21542ms  e2e=21659ms  RAM=92 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=32.43  PSNR-μ=37.80  SSIM-L=0.9865  SSIM-μ=0.9952  forward=26245ms  e2e=26365ms  RAM=12804 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=31.15  PSNR-μ=26.93  SSIM-L=0.9673  SSIM-μ=0.9111  forward=48854ms  e2e=48971ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=31.20  PSNR-μ=38.88  SSIM-L=0.9868  SSIM-μ=0.9952  forward=38881ms  e2e=38995ms  RAM=16797 MB
+[IMAGE SET] jpeg/Venice-Grand-Canal
+  [GT] baseline/output_single.hdr  shape=(1333, 2000, 3)  range=[0.000, 0.996]
+  [baseline/patch-256]  PSNR-L=31.98  PSNR-μ=20.44  SSIM-L=0.9847  SSIM-μ=0.8265  forward=86420ms  e2e=86546ms  RAM=240 MB
+  [depths333_embed30/patch-256]  PSNR-L=10.26  PSNR-μ=14.95  SSIM-L=0.5463  SSIM-μ=0.6864  forward=36433ms  e2e=36560ms  RAM=192 MB
+  [depths333_embed30/single]  PSNR-L=10.42  PSNR-μ=17.65  SSIM-L=0.5901  SSIM-μ=0.7754  forward=25817ms  e2e=25944ms  RAM=13678 MB
+  [depths444/patch-256]  PSNR-L=8.07  PSNR-μ=14.80  SSIM-L=0.5717  SSIM-μ=0.6736  forward=56043ms  e2e=56156ms  RAM=192 MB
+  [depths444/single]  PSNR-L=8.16  PSNR-μ=16.88  SSIM-L=0.6065  SSIM-μ=0.7633  forward=46895ms  e2e=47022ms  RAM=18860 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=6.17  PSNR-μ=12.91  SSIM-L=0.5925  SSIM-μ=0.5733  forward=11867ms  e2e=11992ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=6.25  PSNR-μ=13.38  SSIM-L=0.5972  SSIM-μ=0.6853  forward=19588ms  e2e=19719ms  RAM=8267 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=7.71  PSNR-μ=14.67  SSIM-L=0.6044  SSIM-μ=0.5974  forward=19420ms  e2e=19543ms  RAM=10 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=7.80  PSNR-μ=16.57  SSIM-L=0.6393  SSIM-μ=0.7483  forward=26537ms  e2e=26663ms  RAM=12868 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=5.86  PSNR-μ=13.26  SSIM-L=0.5593  SSIM-μ=0.6051  forward=51740ms  e2e=51867ms  RAM=192 MB
+  [mobile_depths444_embed48/single]  PSNR-L=5.90  PSNR-μ=14.34  SSIM-L=0.5801  SSIM-μ=0.7593  forward=41012ms  e2e=41137ms  RAM=16692 MB
+[IMAGE SET] tif/1
+  [GT] baseline/output_single.hdr  shape=(929, 1464, 3)  range=[0.000, 0.996]
+  [baseline/patch-256]  PSNR-L=31.00  PSNR-μ=20.68  SSIM-L=0.9260  SSIM-μ=0.9229  forward=38210ms  e2e=38266ms  RAM=602 MB
+  [depths333_embed30/patch-256]  PSNR-L=30.70  PSNR-μ=20.65  SSIM-L=0.9184  SSIM-μ=0.9192  forward=14619ms  e2e=14675ms  RAM=215 MB
+  [depths333_embed30/single]  PSNR-L=42.59  PSNR-μ=44.73  SSIM-L=0.9969  SSIM-μ=0.9966  forward=12041ms  e2e=12094ms  RAM=6773 MB
+  [depths444/patch-256]  PSNR-L=30.52  PSNR-μ=20.59  SSIM-L=0.9133  SSIM-μ=0.9226  forward=27203ms  e2e=27259ms  RAM=341 MB
+  [depths444/single]  PSNR-L=40.40  PSNR-μ=44.50  SSIM-L=0.9962  SSIM-μ=0.9977  forward=21447ms  e2e=21505ms  RAM=9667 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=29.24  PSNR-μ=20.58  SSIM-L=0.8913  SSIM-μ=0.8190  forward=6376ms  e2e=6439ms  RAM=47 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=34.69  PSNR-μ=30.18  SSIM-L=0.9444  SSIM-μ=0.8986  forward=9438ms  e2e=9495ms  RAM=4301 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=30.82  PSNR-μ=20.65  SSIM-L=0.9196  SSIM-μ=0.9219  forward=12621ms  e2e=12677ms  RAM=338 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=44.08  PSNR-μ=46.65  SSIM-L=0.9980  SSIM-μ=0.9978  forward=12893ms  e2e=12949ms  RAM=6456 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=30.87  PSNR-μ=20.66  SSIM-L=0.9204  SSIM-μ=0.9222  forward=22770ms  e2e=22828ms  RAM=252 MB
+  [mobile_depths444_embed48/single]  PSNR-L=45.89  PSNR-μ=48.33  SSIM-L=0.9984  SSIM-μ=0.9985  forward=19692ms  e2e=19746ms  RAM=8565 MB
+
+  Toplam karşılaştırma: 88
+
+======================================================
+[INFO] Step 6: Exporting Results
+=====================================================
+
+
+  SONUÇ TABLOSU (GT: baseline/output_single)
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Image Set                    Model                                Architecture            Config diff                                          Process    PSNR-L   PSNR-μ   SSIM-L  SSIM-μ  Fwd(ms)     E2E(ms)     RAM(MB)
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  36.3400  20.1280  0.9864  0.7149  73352.8000  73464.8000  192    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  12.7005  14.7275  0.6196  0.7227  31593.2000  31707.0000  192    
+  Bali-Tukad-Cepung-Waterfall  depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     12.7488  16.8273  0.6421  0.8672  25417.3000  25541.2000  13469  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  10.3750  15.6349  0.6925  0.7166  56696.9000  56818.5000  339    
+  Bali-Tukad-Cepung-Waterfall  depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     10.4011  17.7237  0.7046  0.8682  45639.0000  45755.2000  18804  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  8.7071   14.2838  0.7554  0.5580  10908.0000  11022.8000  0      
+  Bali-Tukad-Cepung-Waterfall  mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     8.7230   14.7567  0.7567  0.6875  19631.4000  19748.8000  8413   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  10.5783  16.0357  0.7782  0.6461  20225.3000  20340.4000  58     
+  Bali-Tukad-Cepung-Waterfall  mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     10.6063  19.9738  0.8006  0.9011  25884.4000  26005.7000  12604  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Bali-Tukad-Cepung-Waterfall  mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  8.9503   15.1514  0.7760  0.6379  50036.9000  50154.3000  192    
+  Bali-Tukad-Cepung-Waterfall  mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     9.0719   17.7124  0.7942  0.9053  39616.6000  39733.7000  16366  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  28.7194  27.3991  0.9791  0.8829  87284.7000  87406.1000  388    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  11.8706  16.2431  0.6121  0.8835  30404.9000  30524.5000  192    
+  Cevennes-Landscape           depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     11.8730  16.7324  0.6226  0.9055  25369.2000  25489.7000  13555  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  9.3140   17.1815  0.6744  0.8815  57667.9000  57785.3000  374    
+  Cevennes-Landscape           depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     9.3020   17.6233  0.6809  0.9181  44698.5000  44820.2000  18853  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  7.3107   15.6232  0.6947  0.7581  12087.5000  12214.0000  8      
+  Cevennes-Landscape           mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     7.3189   15.7069  0.6983  0.8784  19642.2000  19761.2000  8347   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  8.8852   18.4426  0.7431  0.8304  25732.7000  25848.8000  170    
+  Cevennes-Landscape           mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     8.8787   19.0205  0.7466  0.9076  26749.4000  26868.1000  12834  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cevennes-Landscape           mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  6.4942   15.8097  0.6718  0.8151  49766.9000  49892.4000  285    
+  Cevennes-Landscape           mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     6.4935   16.0541  0.6745  0.9093  40248.9000  40374.7000  16768  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  34.7123  28.1881  0.9821  0.8818  78678.5000  78793.4000  282    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  13.1643  14.1772  0.4129  0.7913  30808.8000  30917.0000  192    
+  Cinque-Terre-Manarola        depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     13.4708  14.5877  0.4358  0.8137  23199.9000  23311.1000  13554  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  12.0535  15.8693  0.5078  0.7922  54040.9000  54153.7000  228    
+  Cinque-Terre-Manarola        depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     12.3101  16.2926  0.5256  0.8208  42425.8000  42541.2000  18818  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  10.0998  17.5283  0.6880  0.7418  11322.1000  11432.6000  0      
+  Cinque-Terre-Manarola        mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     10.3298  18.0789  0.7018  0.8066  18792.0000  18905.9000  8416   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  11.0447  17.3921  0.6116  0.7619  24313.6000  24426.1000  96     
+  Cinque-Terre-Manarola        mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     11.1368  17.7719  0.6261  0.8122  25227.3000  25345.1000  12453  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cinque-Terre-Manarola        mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  9.5480   16.8646  0.6563  0.7684  48087.2000  48198.5000  192    
+  Cinque-Terre-Manarola        mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     9.6270   17.1596  0.6636  0.8291  38518.2000  38642.7000  16783  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  31.4528  25.3744  0.9882  0.9057  84374.5000  84491.8000  300    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  8.4474   16.6561  0.6512  0.8875  32939.5000  33055.2000  192    
+  Cove-Point-Lighthouse        depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     8.4889   18.1196  0.6718  0.9211  24294.6000  24413.1000  13603  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  4.9561   15.1845  0.5263  0.8741  59285.7000  59404.5000  250    
+  Cove-Point-Lighthouse        depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     4.9733   15.9882  0.5412  0.9136  43252.6000  43371.5000  18871  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  4.0258   14.0324  0.5542  0.8101  11340.6000  11455.4000  0      
+  Cove-Point-Lighthouse        mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     4.0461   14.2538  0.5576  0.8806  18732.6000  18850.9000  8129   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  5.0767   15.7756  0.5900  0.8372  22384.2000  22500.5000  96     
+  Cove-Point-Lighthouse        mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     5.0811   16.4026  0.5957  0.8983  25334.3000  25450.8000  12846  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Cove-Point-Lighthouse        mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  3.3733   12.6298  0.4539  0.8175  50056.6000  50176.0000  192    
+  Cove-Point-Lighthouse        mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     3.3803   12.9617  0.4629  0.8884  45900.6000  46025.3000  16751  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  32.2325  17.4073  0.9647  0.7829  79905.8000  80040.9000  192    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  13.5486  13.8679  0.5607  0.6860  34878.9000  35001.2000  192    
+  Hartsfield-Manor-Lounge      depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     13.8286  16.9524  0.6139  0.8326  25026.8000  25144.9000  13579  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  11.4025  14.9367  0.6417  0.6837  59446.0000  59567.6000  192    
+  Hartsfield-Manor-Lounge      depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     11.5769  17.8430  0.6795  0.8043  46776.8000  46919.8000  18856  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  10.4331  14.4708  0.7212  0.6488  12731.5000  12861.3000  0      
+  Hartsfield-Manor-Lounge      mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     10.5900  16.6936  0.7346  0.8077  20023.2000  20152.3000  8446   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  11.6129  15.2243  0.7202  0.6606  19642.8000  19770.6000  48     
+  Hartsfield-Manor-Lounge      mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     11.8445  19.6192  0.7617  0.8505  27210.6000  27345.6000  12856  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Hartsfield-Manor-Lounge      mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  10.1116  14.6612  0.7249  0.6595  49899.5000  50029.2000  192    
+  Hartsfield-Manor-Lounge      mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     10.2912  17.7078  0.7553  0.8545  42113.9000  42241.6000  16787  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  44.5049  32.0006  0.9959  0.9525  82177.0000  82299.1000  192    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  28.2265  31.0595  0.9868  0.9415  37053.6000  37170.7000  192    
+  Ladakh-Rambir-Por-Valley     depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     27.8988  36.6941  0.9807  0.9908  27580.7000  27701.4000  13671  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  26.6289  30.7167  0.9845  0.9470  60582.2000  60700.0000  193    
+  Ladakh-Rambir-Por-Valley     depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     26.5887  35.9832  0.9789  0.9921  45088.4000  45203.5000  18877  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  25.4244  22.4652  0.8689  0.7540  12967.6000  13088.5000  0      
+  Ladakh-Rambir-Por-Valley     mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     24.3390  22.5620  0.8030  0.7977  21142.1000  21264.9000  8455   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  31.5655  27.6173  0.9780  0.9189  21541.5000  21658.7000  92     
+  Ladakh-Rambir-Por-Valley     mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     32.4343  37.7963  0.9865  0.9952  26245.2000  26364.7000  12804  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Ladakh-Rambir-Por-Valley     mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  31.1457  26.9262  0.9673  0.9111  48854.0000  48971.0000  192    
+  Ladakh-Rambir-Por-Valley     mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     31.1975  38.8844  0.9868  0.9952  38880.9000  38995.2000  16797  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  31.9780  20.4416  0.9847  0.8265  86420.1000  86545.5000  240    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  10.2614  14.9458  0.5463  0.6864  36433.4000  36559.5000  192    
+  Venice-Grand-Canal           depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     10.4179  17.6511  0.5901  0.7754  25817.0000  25944.4000  13678  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  8.0720   14.7956  0.5717  0.6736  56042.6000  56155.5000  192    
+  Venice-Grand-Canal           depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     8.1611   16.8810  0.6065  0.7633  46895.4000  47021.9000  18860  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  6.1735   12.9095  0.5925  0.5733  11866.7000  11991.8000  0      
+  Venice-Grand-Canal           mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     6.2466   13.3754  0.5972  0.6853  19588.4000  19718.6000  8267   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  7.7052   14.6714  0.6044  0.5974  19420.0000  19543.4000  10     
+  Venice-Grand-Canal           mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     7.8043   16.5666  0.6393  0.7483  26537.0000  26662.9000  12868  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Venice-Grand-Canal           mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  5.8604   13.2614  0.5593  0.6051  51739.7000  51866.6000  192    
+  Venice-Grand-Canal           mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     5.9038   14.3449  0.5801  0.7593  41011.6000  41137.3000  16692  
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  31.0024  20.6799  0.9260  0.9229  38209.5000  38265.6000  602    
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  30.7004  20.6457  0.9184  0.9192  14619.2000  14674.7000  215    
+  1                            depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     42.5905  44.7257  0.9969  0.9966  12040.6000  12094.5000  6773   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  30.5198  20.5935  0.9133  0.9226  27202.6000  27259.4000  341    
+  1                            depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     40.4006  44.4991  0.9962  0.9977  21447.0000  21505.3000  9667   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  29.2406  20.5836  0.8913  0.8190  6375.6000   6438.8000   47     
+  1                            mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     34.6923  30.1846  0.9444  0.8986  9437.5000   9495.4000   4301   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  30.8208  20.6537  0.9196  0.9219  12620.8000  12677.1000  338    
+  1                            mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     44.0788  46.6495  0.9980  0.9978  12893.1000  12949.1000  6456   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1                            mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  30.8710  20.6631  0.9204  0.9222  22769.6000  22827.6000  252    
+  1                            mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     45.8860  48.3309  0.9984  0.9985  19692.5000  19746.5000  8565   
+  ---------------------------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  [SAVED] CSV  → output/results_20260507_210707.csv
+  [SAVED] JSON → output/results_20260507_210707.json
+  [SAVED] HTML → output/results_20260507_210707.html
+
+  Toplam: 88 karşılaştırma kaydedildi
+[INFO] Benchmark Completed!

@@ -1,0 +1,22 @@
+{
+  "model": "depths444_onnx",
+  "image_set": "1",
+  "format": "tif",
+  "ground_truth": "dataset/tif/1/gt.hdr",
+  "metrics": {
+    "output_patch256": {
+      "psnr_l": 45.4208,
+      "psnr_mu": 20.6675,
+      "ssim_l": 0.9644,
+      "ssim_mu": 0.876,
+      "limit_exceeded": false
+    },
+    "output_single": {
+      "psnr_l": 53.7271,
+      "psnr_mu": 41.8096,
+      "ssim_l": 0.9988,
+      "ssim_mu": 0.9952,
+      "limit_exceeded": false
+    }
+  }
+}

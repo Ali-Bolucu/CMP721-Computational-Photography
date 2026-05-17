@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+onnxruntime
+numpy
+pillow
+pyyaml
+torch
+timm
+thop
+onnxruntime-gpu
+nvidia-cufft-cu12

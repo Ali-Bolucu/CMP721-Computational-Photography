@@ -1,0 +1,178 @@
+[INFO] Running Benchmark...
+
+======================================================
+[INFO] Step 1: Preprocessing
+===================================================== 
+
+[INFO] Loaded benchmark_config.yaml
+[INFO] Loaded format_config.yaml
+[INFO] Loaded model_registry.yaml
+
+======================================================
+[INFO] Step 2: Loading Models
+=====================================================
+
+baseline
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths444
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths333_embed30
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed30_numhead222
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed48_numhead333
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths444_embed48
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+
+[INFO] All 12 variant(s) ready!
+
+[INFO] Testing Model Loading...
+[DEBUG] [✓] baseline (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths444 (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths333_embed30 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed30_numhead222 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed48_numhead333 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths444_embed48 (PyTorch): Model loaded successfully
+
+======================================================
+[INFO] Step 3: Loading Dataset
+=====================================================
+
+[INFO] Validating Dataset Structure...
+
+TIF
+  └─ [✓] 1                    | (✓) images: 3 | (✓) exposure: [src: txt] [0, 3, 6]
+
+JPEG
+  └─ [✗] Image set klasörü bulunamadı
+
+DNG
+  └─ [✗] Image set klasörü bulunamadı
+
+[INFO] Dataset validation passed! ✓
+
+======================================================
+[INFO] Step 4: Testing Model Inference
+=====================================================
+
+[INFO] Inference Method    : BOTH
+[INFO] Patch Sizes         : [256]  Overlap: 32px
+[INFO] Histogram Matching  : ENABLED
+[INFO] Tonemapped JPG      : ENABLED (gamma={TM_GAMMA}, exp={TM_EXPO})
+[INFO] 1 gecerli dataset bulundu
+
+
+======================================================
+[DATASET] tif/1
+======================================================
+    Exposure ordering: ['0.000000', '3.000000', '6.000000']
+  [LOAD] Loading images...
+    - 1.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 2.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 3.tif: (1000, 1500, 3) (W=1500, H=1000)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 1500x1000  ->  Padded: 1504x1000 (8-aligned)
+    - Image 1: padded (top=0, bottom=0, left=2, right=2)
+    - Image 2: padded (top=0, bottom=0, left=2, right=2)
+    - Image 3: padded (top=0, bottom=0, left=2, right=2)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 1500x1000  ->  Padded: 1536x1024 (256-aligned)
+    - Image 1: padded (top=12, bottom=12, left=18, right=18)
+    - Image 2: padded (top=12, bottom=12, left=18, right=18)
+    - Image 3: padded (top=12, bottom=12, left=18, right=18)
+    Total patches: 31 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+[ERROR] Inference test failed: CUDA out of memory. Tried to allocate 346.00 MiB. GPU 0 has a total capacity of 15.44 GiB of which 447.19 MiB is free. Process 63605 has 11.27 GiB memory in use. Including non-PyTorch memory, this process has 802.00 MiB memory in use. Of the allocated memory 523.28 MiB is allocated by PyTorch, and 12.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 560, in run_inference_test
+    (pred_np, ms), peak_mb = _measure_peak_ram_mb(_run_single)
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 85, in _measure_peak_ram_mb
+    result = fn()
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 557, in _run_single
+    pred_padded_, ms_ = engine.run_forward(model, device, _padded_s)
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 218, in run_forward
+    out = model(x1, x2, x3)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ali/Desktop/BENCHMARK/./architecture/hdr_transformer_base.py", line 590, in forward
+    f2 = self.conv_f2(x2)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 553, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 548, in _conv_forward
+    return F.conv2d(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 346.00 MiB. GPU 0 has a total capacity of 15.44 GiB of which 447.19 MiB is free. Process 63605 has 11.27 GiB memory in use. Including non-PyTorch memory, this process has 802.00 MiB memory in use. Of the allocated memory 523.28 MiB is allocated by PyTorch, and 12.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] tif/1
+  [GT] dataset/tif/1/gt.hdr  shape=(1000, 1500, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=45.77  PSNR-μ=20.78  SSIM-L=0.9662  SSIM-μ=0.8769  forward=39272ms  e2e=39336ms  RAM=610 MB
+  [baseline/single]  PSNR-L=57.92  PSNR-μ=49.85  SSIM-L=0.9992  SSIM-μ=0.9972  forward=33841ms  e2e=33922ms  RAM=10509 MB
+  [depths333_embed30/patch-256]  PSNR-L=45.31  PSNR-μ=20.73  SSIM-L=0.9655  SSIM-μ=0.8760  forward=15063ms  e2e=15124ms  RAM=368 MB
+  [depths333_embed30/single]  PSNR-L=54.55  PSNR-μ=43.39  SSIM-L=0.9989  SSIM-μ=0.9947  forward=13019ms  e2e=13082ms  RAM=7668 MB
+  [depths444/patch-256]  PSNR-L=45.42  PSNR-μ=20.67  SSIM-L=0.9644  SSIM-μ=0.8760  forward=28682ms  e2e=28744ms  RAM=477 MB
+  [depths444/single]  PSNR-L=53.73  PSNR-μ=41.81  SSIM-L=0.9988  SSIM-μ=0.9952  forward=23370ms  e2e=23436ms  RAM=10588 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=41.89  PSNR-μ=20.25  SSIM-L=0.9564  SSIM-μ=0.8535  forward=8232ms  e2e=8294ms  RAM=147 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=43.84  PSNR-μ=33.37  SSIM-L=0.9918  SSIM-μ=0.9672  forward=10239ms  e2e=10305ms  RAM=4756 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=45.49  PSNR-μ=20.70  SSIM-L=0.9652  SSIM-μ=0.8763  forward=14320ms  e2e=14382ms  RAM=428 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=55.90  PSNR-μ=47.19  SSIM-L=0.9991  SSIM-μ=0.9966  forward=14300ms  e2e=14366ms  RAM=7240 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=45.53  PSNR-μ=20.80  SSIM-L=0.9661  SSIM-μ=0.8774  forward=24304ms  e2e=24363ms  RAM=360 MB
+  [mobile_depths444_embed48/single]  PSNR-L=57.42  PSNR-μ=50.18  SSIM-L=0.9992  SSIM-μ=0.9972  forward=21577ms  e2e=21640ms  RAM=9417 MB
+
+  Toplam karşılaştırma: 12
+
+======================================================
+[INFO] Step 6: Exporting Results
+=====================================================
+
+
+  SONUÇ TABLOSU (GT: dataset/.../gt.hdr)
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Image Set  Model                                Architecture            Config diff                                          Process    PSNR-L   PSNR-μ   SSIM-L  SSIM-μ  Fwd(ms)     E2E(ms)     RAM(MB)
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          baseline                             hdr_transformer_base    (same as baseline)                                   patch-256  45.7749  20.7780  0.9662  0.8769  39271.8000  39335.7000  610    
+  1          baseline                             hdr_transformer_base    (same as baseline)                                   single     57.9242  49.8550  0.9992  0.9972  33841.2000  33922.0000  10509  
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  45.3065  20.7261  0.9655  0.8760  15063.4000  15123.6000  368    
+  1          depths333_embed30                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     54.5490  43.3861  0.9989  0.9947  13019.1000  13082.5000  7668   
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  45.4208  20.6675  0.9644  0.8760  28682.1000  28744.3000  477    
+  1          depths444                            hdr_transformer_base    depths=[4, 4, 4]                                     single     53.7271  41.8097  0.9988  0.9952  23369.8000  23435.6000  10588  
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  41.8930  20.2470  0.9564  0.8535  8231.6000   8293.6000   147    
+  1          mobile_depths333_embed30_numhead222  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     43.8400  33.3675  0.9918  0.9672  10239.0000  10305.0000  4756   
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  45.4926  20.6958  0.9652  0.8763  14319.7000  14381.5000  428    
+  1          mobile_depths333_embed48_numhead333  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     55.8980  47.1899  0.9991  0.9966  14299.7000  14366.4000  7240   
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  45.5294  20.7953  0.9661  0.8774  24303.8000  24363.1000  360    
+  1          mobile_depths444_embed48             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     57.4162  50.1796  0.9992  0.9972  21577.0000  21639.6000  9417   
+  ---------  -----------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  [SAVED] CSV  → output/results_20260511_230231.csv
+  [SAVED] JSON → output/results_20260511_230231.json
+  [SAVED] HTML → output/results_20260511_230231.html
+
+  Toplam: 12 karşılaştırma kaydedildi
+[INFO] Benchmark Completed!

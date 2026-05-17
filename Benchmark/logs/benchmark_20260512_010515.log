@@ -1,0 +1,684 @@
+[INFO] Running Benchmark...
+
+======================================================
+[INFO] Step 1: Preprocessing
+===================================================== 
+
+[INFO] Loaded benchmark_config.yaml
+[INFO] Loaded format_config.yaml
+[INFO] Loaded model_registry.yaml
+
+======================================================
+[INFO] Step 2: Loading Models
+=====================================================
+
+baseline
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+depths444
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+depths333_embed30
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths333_embed30_numhead222
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths333_embed48_numhead333
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths444_embed48
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+
+[INFO] All 18 variant(s) ready!
+
+[INFO] Testing Model Loading...
+[DEBUG] [✓] baseline (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths444 (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths333_embed30 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed30_numhead222 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed48_numhead333 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths444_embed48 (PyTorch): Model loaded successfully
+
+======================================================
+[INFO] Step 3: Loading Dataset
+=====================================================
+
+[INFO] Validating Dataset Structure...
+
+TIF
+  └─ [✓] 1                    | (✓) images: 3 | (✓) exposure: [src: txt] [0, 3, 6]
+
+JPEG
+  └─ [✗] Image set klasörü bulunamadı
+
+DNG
+  └─ [✗] Image set klasörü bulunamadı
+
+[INFO] Dataset validation passed! ✓
+
+======================================================
+[INFO] Step 4: Testing Model Inference
+=====================================================
+
+[INFO] Inference Method    : BOTH
+[INFO] Patch Sizes         : [256]  Overlap: 32px
+[INFO] Histogram Matching  : ENABLED
+[INFO] Tonemapped JPG      : ENABLED (gamma=2.2, exp=1.0)
+[INFO] 1 gecerli dataset bulundu
+
+
+======================================================
+[DATASET] tif/1
+======================================================
+    Exposure ordering: ['0.000000', '3.000000', '6.000000']
+  [LOAD] Loading images...
+    - 1.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 2.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 3.tif: (1000, 1500, 3) (W=1500, H=1000)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 1500x1000  ->  Padded: 1504x1000 (8-aligned)
+    - Image 1: padded (top=0, bottom=0, left=2, right=2)
+    - Image 2: padded (top=0, bottom=0, left=2, right=2)
+    - Image 3: padded (top=0, bottom=0, left=2, right=2)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 1500x1000  ->  Padded: 1536x1024 (256-aligned)
+    - Image 1: padded (top=12, bottom=12, left=18, right=18)
+    - Image 2: padded (top=12, bottom=12, left=18, right=18)
+    - Image 3: padded (top=12, bottom=12, left=18, right=18)
+    Total patches: 31 per image
+
+  [MODEL] baseline  [PYTORCH]
+  [✓] Model yuklendi: baseline (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 3291.0 ms
+  [✓] single  1500x1000  range: [0.000, 0.966]  (forward: 3291 ms | e2e: 3375 ms)  RAM: 1655.8 MB
+  [SAVED] result/tif/1/baseline/output_single.hdr
+  [SAVED] result/tif/1/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 107.4 ms
+    [GLOBAL REF] Done in 107.4 ms  range: [0.000, 0.442]
+    Running 31 patches through model...
+    Total patch inference time: 3721.6 ms
+    [PATCH OUT]  range: [0.000, 0.962]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 3829 ms | e2e: 3896 ms)  RAM: 104.8 MB
+  [SAVED] result/tif/1/baseline/output_patch256.hdr
+  [SAVED] result/tif/1/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] baseline  [ONNX]
+  [✓] ONNX model yuklendi: baseline [ONNX]  (./models/onnx/base_arc_model.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 29235.2 ms
+  [✓] single  1500x1000  range: [0.000, 0.966]  (forward: 29235 ms | e2e: 29316 ms)  RAM: 11390.8 MB
+  [SAVED] result/tif/1/baseline_onnx/output_single.hdr
+  [SAVED] result/tif/1/baseline_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 1082.6 ms
+    [GLOBAL REF] Done in 1082.6 ms  range: [0.000, 0.442]
+    Running 31 patches through model...
+    Total patch inference time: 34588.8 ms
+    [PATCH OUT]  range: [0.000, 0.962]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 35671 ms | e2e: 35738 ms)  RAM: 81.8 MB
+  [SAVED] result/tif/1/baseline_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/baseline_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] baseline  [ONNX_INT8]
+  [✓] ONNX model yuklendi: baseline [ONNX_INT8]  (./models/onnx/base_arc_model_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 30104.9 ms
+  [✓] single  1500x1000  range: [0.000, 0.966]  (forward: 30105 ms | e2e: 30179 ms)  RAM: 12935.0 MB
+  [SAVED] result/tif/1/baseline_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/baseline_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 934.1 ms
+    [GLOBAL REF] Done in 934.1 ms  range: [0.000, 0.420]
+    Running 31 patches through model...
+    Total patch inference time: 30580.0 ms
+    [PATCH OUT]  range: [0.000, 0.961]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 31514 ms | e2e: 31582 ms)  RAM: 15.6 MB
+  [SAVED] result/tif/1/baseline_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/baseline_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444  [PYTORCH]
+  [✓] Model yuklendi: depths444 (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 1865.8 ms
+  [✓] single  1500x1000  range: [0.000, 0.943]  (forward: 1866 ms | e2e: 2044 ms)  RAM: 1193.4 MB
+  [SAVED] result/tif/1/depths444/output_single.hdr
+  [SAVED] result/tif/1/depths444/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 41.3 ms
+    [GLOBAL REF] Done in 41.3 ms  range: [0.000, 0.282]
+    Running 31 patches through model...
+    Total patch inference time: 1456.8 ms
+    [PATCH OUT]  range: [0.000, 0.943]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 1498 ms | e2e: 1570 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/depths444/output_patch256.hdr
+  [SAVED] result/tif/1/depths444/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444  [ONNX]
+  [✓] ONNX model yuklendi: depths444 [ONNX]  (./models/onnx/base_arc_depths444.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 19910.0 ms
+  [✓] single  1500x1000  range: [0.000, 0.943]  (forward: 19910 ms | e2e: 19980 ms)  RAM: 11276.2 MB
+  [SAVED] result/tif/1/depths444_onnx/output_single.hdr
+  [SAVED] result/tif/1/depths444_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 732.1 ms
+    [GLOBAL REF] Done in 732.1 ms  range: [0.000, 0.282]
+    Running 31 patches through model...
+    Total patch inference time: 22907.6 ms
+    [PATCH OUT]  range: [0.000, 0.943]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 23640 ms | e2e: 23705 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/depths444_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/depths444_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths444  [ONNX_INT8]
+  [✓] ONNX model yuklendi: depths444 [ONNX_INT8]  (./models/onnx/base_arc_depths444_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 21396.8 ms
+  [✓] single  1500x1000  range: [0.000, 0.942]  (forward: 21397 ms | e2e: 21469 ms)  RAM: 12870.4 MB
+  [SAVED] result/tif/1/depths444_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/depths444_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 641.6 ms
+    [GLOBAL REF] Done in 641.6 ms  range: [0.000, 0.289]
+    Running 31 patches through model...
+    Total patch inference time: 21249.7 ms
+    [PATCH OUT]  range: [0.000, 0.942]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 21891 ms | e2e: 21954 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/depths444_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/depths444_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30  [PYTORCH]
+  [✓] Model yuklendi: depths333_embed30 (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 1546.0 ms
+  [✓] single  1500x1000  range: [0.000, 0.893]  (forward: 1546 ms | e2e: 1622 ms)  RAM: 1195.0 MB
+  [SAVED] result/tif/1/depths333_embed30/output_single.hdr
+  [SAVED] result/tif/1/depths333_embed30/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 37.5 ms
+    [GLOBAL REF] Done in 37.5 ms  range: [0.000, 0.239]
+    Running 31 patches through model...
+    Total patch inference time: 1153.1 ms
+    [PATCH OUT]  range: [0.000, 0.893]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 1191 ms | e2e: 1257 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/depths333_embed30/output_patch256.hdr
+  [SAVED] result/tif/1/depths333_embed30/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30  [ONNX]
+  [✓] ONNX model yuklendi: depths333_embed30 [ONNX]  (./models/onnx/base_arc_depths333_embed-dim30.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 10899.8 ms
+  [✓] single  1500x1000  range: [0.000, 0.893]  (forward: 10900 ms | e2e: 10971 ms)  RAM: 8459.6 MB
+  [SAVED] result/tif/1/depths333_embed30_onnx/output_single.hdr
+  [SAVED] result/tif/1/depths333_embed30_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 469.7 ms
+    [GLOBAL REF] Done in 469.7 ms  range: [0.000, 0.239]
+    Running 31 patches through model...
+    Total patch inference time: 15188.0 ms
+    [PATCH OUT]  range: [0.000, 0.893]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 15658 ms | e2e: 15727 ms)  RAM: 91.6 MB
+  [SAVED] result/tif/1/depths333_embed30_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/depths333_embed30_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] depths333_embed30  [ONNX_INT8]
+  [✓] ONNX model yuklendi: depths333_embed30 [ONNX_INT8]  (./models/onnx/base_arc_depths333_embed-dim30_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 12269.3 ms
+  [✓] single  1500x1000  range: [0.000, 0.895]  (forward: 12269 ms | e2e: 12343 ms)  RAM: 8814.2 MB
+  [SAVED] result/tif/1/depths333_embed30_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/depths333_embed30_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 410.7 ms
+    [GLOBAL REF] Done in 410.7 ms  range: [0.000, 0.243]
+    Running 31 patches through model...
+    Total patch inference time: 14049.0 ms
+    [PATCH OUT]  range: [0.000, 0.897]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 14460 ms | e2e: 14523 ms)  RAM: 2.7 MB
+  [SAVED] result/tif/1/depths333_embed30_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/depths333_embed30_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222  [PYTORCH]
+  [✓] Model yuklendi: mobile_depths333_embed30_numhead222 (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 1483.0 ms
+  [✓] single  1500x1000  range: [0.000, 0.482]  (forward: 1483 ms | e2e: 1625 ms)  RAM: 1102.8 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 143.9 ms
+    [GLOBAL REF] Done in 143.9 ms  range: [0.000, 0.231]
+    Running 31 patches through model...
+    Total patch inference time: 949.7 ms
+    [PATCH OUT]  range: [0.000, 0.481]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1500x1000  range: [0.004, 0.998]  (forward: 1094 ms | e2e: 1156 ms)  RAM: 0.1 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222  [ONNX]
+  [✓] ONNX model yuklendi: mobile_depths333_embed30_numhead222 [ONNX]  (./models/onnx/mobile_depths-333_embed_dim-30_num_heads-222.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 7570.5 ms
+  [✓] single  1500x1000  range: [0.000, 0.482]  (forward: 7571 ms | e2e: 7642 ms)  RAM: 5770.0 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 251.0 ms
+    [GLOBAL REF] Done in 251.0 ms  range: [0.000, 0.230]
+    Running 31 patches through model...
+    Total patch inference time: 8281.5 ms
+    [PATCH OUT]  range: [0.000, 0.481]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1500x1000  range: [0.004, 0.998]  (forward: 8533 ms | e2e: 8597 ms)  RAM: 1.7 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed30_numhead222  [ONNX_INT8]
+  [✓] ONNX model yuklendi: mobile_depths333_embed30_numhead222 [ONNX_INT8]  (./models/onnx/mobile_depths-333_embed_dim-30_num_heads-222_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 8616.1 ms
+  [✓] single  1500x1000  range: [0.000, 0.471]  (forward: 8616 ms | e2e: 8688 ms)  RAM: 5806.5 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 201.2 ms
+    [GLOBAL REF] Done in 201.2 ms  range: [0.000, 0.233]
+    Running 31 patches through model...
+    Total patch inference time: 9080.1 ms
+    [PATCH OUT]  range: [0.000, 0.468]
+    [MATCHED]    After matching:  range: [0.004, 0.998]
+  [✓] patch256  1500x1000  range: [0.004, 0.998]  (forward: 9281 ms | e2e: 9346 ms)  RAM: 43.4 MB
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333  [PYTORCH]
+  [✓] Model yuklendi: mobile_depths333_embed48_numhead333 (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 1534.0 ms
+  [✓] single  1500x1000  range: [0.000, 0.956]  (forward: 1534 ms | e2e: 1667 ms)  RAM: 1193.4 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 135.0 ms
+    [GLOBAL REF] Done in 135.0 ms  range: [0.000, 0.339]
+    Running 31 patches through model...
+    Total patch inference time: 746.9 ms
+    [PATCH OUT]  range: [0.000, 0.954]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 882 ms | e2e: 946 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333  [ONNX]
+  [✓] ONNX model yuklendi: mobile_depths333_embed48_numhead333 [ONNX]  (./models/onnx/mobile_depths-333_embed_dim-48_num_heads-333.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 10698.1 ms
+  [✓] single  1500x1000  range: [0.000, 0.956]  (forward: 10698 ms | e2e: 10769 ms)  RAM: 7259.1 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 306.4 ms
+    [GLOBAL REF] Done in 306.4 ms  range: [0.000, 0.339]
+    Running 31 patches through model...
+    Total patch inference time: 11061.1 ms
+    [PATCH OUT]  range: [0.000, 0.954]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 11367 ms | e2e: 11431 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths333_embed48_numhead333  [ONNX_INT8]
+  [✓] ONNX model yuklendi: mobile_depths333_embed48_numhead333 [ONNX_INT8]  (./models/onnx/mobile_depths-333_embed_dim-48_num_heads-333_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 12504.3 ms
+  [✓] single  1500x1000  range: [0.000, 0.956]  (forward: 12504 ms | e2e: 12575 ms)  RAM: 7867.1 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 281.8 ms
+    [GLOBAL REF] Done in 281.8 ms  range: [0.000, 0.348]
+    Running 31 patches through model...
+    Total patch inference time: 12681.1 ms
+    [PATCH OUT]  range: [0.000, 0.956]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 12963 ms | e2e: 13027 ms)  RAM: 12.4 MB
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48  [PYTORCH]
+  [✓] Model yuklendi: mobile_depths444_embed48 (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 1897.4 ms
+  [✓] single  1500x1000  range: [0.000, 0.963]  (forward: 1897 ms | e2e: 2045 ms)  RAM: 1193.4 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 37.6 ms
+    [GLOBAL REF] Done in 37.6 ms  range: [0.000, 0.290]
+    Running 31 patches through model...
+    Total patch inference time: 1186.6 ms
+    [PATCH OUT]  range: [0.000, 0.969]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 1224 ms | e2e: 1291 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48  [ONNX]
+  [✓] ONNX model yuklendi: mobile_depths444_embed48 [ONNX]  (./models/onnx/mobile_depths-444_embed_dim-48.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 16555.5 ms
+  [✓] single  1500x1000  range: [0.000, 0.963]  (forward: 16556 ms | e2e: 16628 ms)  RAM: 9569.7 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 728.6 ms
+    [GLOBAL REF] Done in 728.6 ms  range: [0.000, 0.290]
+    Running 31 patches through model...
+    Total patch inference time: 20553.2 ms
+    [PATCH OUT]  range: [0.000, 0.969]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 21282 ms | e2e: 21344 ms)  RAM: 0.0 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] mobile_depths444_embed48  [ONNX_INT8]
+  [✓] ONNX model yuklendi: mobile_depths444_embed48 [ONNX_INT8]  (./models/onnx/mobile_depths-444_embed_dim-48_int8.onnx)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output shape: [1, 3, 1000, 1504]
+    Inference time: 18654.7 ms
+  [✓] single  1500x1000  range: [0.000, 0.963]  (forward: 18655 ms | e2e: 18724 ms)  RAM: 10634.2 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx_int8/output_single.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx_int8/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output shape: [1, 3, 256, 256]
+    Inference time: 577.8 ms
+    [GLOBAL REF] Done in 577.8 ms  range: [0.000, 0.285]
+    Running 31 patches through model...
+    Total patch inference time: 19650.2 ms
+    [PATCH OUT]  range: [0.000, 0.965]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 20228 ms | e2e: 20295 ms)  RAM: 52.3 MB
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx_int8/output_patch256.hdr
+  [SAVED] result/tif/1/mobile_depths444_embed48_onnx_int8/output_patch256.jpg (tonemapped)
+
+
+  [METADATA] Original: 1500x1000  Exposures: ['0.000000', '3.000000', '6.000000'] (from txt)
+  [SAVED] Metadata -> dataset/tif/1/inference_metadata.json
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] tif/1
+  [GT] dataset/tif/1/gt.hdr  shape=(1000, 1500, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=45.77  PSNR-μ=20.78  SSIM-L=0.9663  SSIM-μ=0.8769  forward=3829ms  e2e=3896ms  RAM=105 MB
+  [baseline/single]  PSNR-L=57.92  PSNR-μ=49.88  SSIM-L=0.9992  SSIM-μ=0.9972  forward=3291ms  e2e=3374ms  RAM=1656 MB
+  [SAVED] metrics.json → result/tif/1/baseline/metrics.json
+  [baseline_onnx/patch-256]  PSNR-L=45.77  PSNR-μ=20.78  SSIM-L=0.9662  SSIM-μ=0.8769  forward=35671ms  e2e=35738ms  RAM=82 MB
+  [baseline_onnx/single]  PSNR-L=57.92  PSNR-μ=49.85  SSIM-L=0.9992  SSIM-μ=0.9972  forward=29235ms  e2e=29316ms  RAM=11391 MB
+  [SAVED] metrics.json → result/tif/1/baseline_onnx/metrics.json
+  [baseline_onnx_int8/patch-256]  PSNR-L=45.57  PSNR-μ=20.81  SSIM-L=0.9663  SSIM-μ=0.8746  forward=31514ms  e2e=31582ms  RAM=16 MB
+  [baseline_onnx_int8/single]  PSNR-L=55.27  PSNR-μ=44.16  SSIM-L=0.9985  SSIM-μ=0.9923  forward=30105ms  e2e=30179ms  RAM=12935 MB
+  [SAVED] metrics.json → result/tif/1/baseline_onnx_int8/metrics.json
+  [depths333_embed30/patch-256]  PSNR-L=45.31  PSNR-μ=20.73  SSIM-L=0.9655  SSIM-μ=0.8760  forward=1191ms  e2e=1257ms  RAM=0 MB
+  [depths333_embed30/single]  PSNR-L=54.55  PSNR-μ=43.39  SSIM-L=0.9989  SSIM-μ=0.9947  forward=1546ms  e2e=1622ms  RAM=1195 MB
+  [SAVED] metrics.json → result/tif/1/depths333_embed30/metrics.json
+  [depths333_embed30_onnx/patch-256]  PSNR-L=45.31  PSNR-μ=20.73  SSIM-L=0.9655  SSIM-μ=0.8760  forward=15658ms  e2e=15727ms  RAM=92 MB
+  [depths333_embed30_onnx/single]  PSNR-L=54.55  PSNR-μ=43.39  SSIM-L=0.9989  SSIM-μ=0.9947  forward=10900ms  e2e=10971ms  RAM=8460 MB
+  [SAVED] metrics.json → result/tif/1/depths333_embed30_onnx/metrics.json
+  [depths333_embed30_onnx_int8/patch-256]  PSNR-L=45.23  PSNR-μ=20.70  SSIM-L=0.9645  SSIM-μ=0.8753  forward=14460ms  e2e=14523ms  RAM=3 MB
+  [depths333_embed30_onnx_int8/single]  PSNR-L=54.20  PSNR-μ=38.82  SSIM-L=0.9987  SSIM-μ=0.9877  forward=12269ms  e2e=12343ms  RAM=8814 MB
+  [SAVED] metrics.json → result/tif/1/depths333_embed30_onnx_int8/metrics.json
+  [depths444/patch-256]  PSNR-L=45.42  PSNR-μ=20.67  SSIM-L=0.9644  SSIM-μ=0.8761  forward=1498ms  e2e=1570ms  RAM=0 MB
+  [depths444/single]  PSNR-L=53.72  PSNR-μ=41.83  SSIM-L=0.9988  SSIM-μ=0.9952  forward=1866ms  e2e=2044ms  RAM=1193 MB
+  [SAVED] metrics.json → result/tif/1/depths444/metrics.json
+  [depths444_onnx/patch-256]  PSNR-L=45.42  PSNR-μ=20.67  SSIM-L=0.9644  SSIM-μ=0.8760  forward=23640ms  e2e=23705ms  RAM=0 MB
+  [depths444_onnx/single]  PSNR-L=53.73  PSNR-μ=41.81  SSIM-L=0.9988  SSIM-μ=0.9952  forward=19910ms  e2e=19980ms  RAM=11276 MB
+  [SAVED] metrics.json → result/tif/1/depths444_onnx/metrics.json
+  [depths444_onnx_int8/patch-256]  PSNR-L=45.30  PSNR-μ=20.62  SSIM-L=0.9633  SSIM-μ=0.8746  forward=21891ms  e2e=21954ms  RAM=0 MB
+  [depths444_onnx_int8/single]  PSNR-L=53.26  PSNR-μ=38.69  SSIM-L=0.9985  SSIM-μ=0.9895  forward=21397ms  e2e=21469ms  RAM=12870 MB
+  [SAVED] metrics.json → result/tif/1/depths444_onnx_int8/metrics.json
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=41.90  PSNR-μ=20.25  SSIM-L=0.9564  SSIM-μ=0.8535  forward=1094ms  e2e=1156ms  RAM=0 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=43.85  PSNR-μ=33.38  SSIM-L=0.9918  SSIM-μ=0.9672  forward=1483ms  e2e=1625ms  RAM=1103 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed30_numhead222/metrics.json
+  [mobile_depths333_embed30_numhead222_onnx/patch-256]  PSNR-L=41.89  PSNR-μ=20.25  SSIM-L=0.9564  SSIM-μ=0.8535  forward=8532ms  e2e=8598ms  RAM=2 MB
+  [mobile_depths333_embed30_numhead222_onnx/single]  PSNR-L=43.84  PSNR-μ=33.37  SSIM-L=0.9918  SSIM-μ=0.9672  forward=7570ms  e2e=7642ms  RAM=5770 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed30_numhead222_onnx/metrics.json
+  [mobile_depths333_embed30_numhead222_onnx_int8/patch-256]  PSNR-L=41.69  PSNR-μ=20.35  SSIM-L=0.9571  SSIM-μ=0.8517  forward=9281ms  e2e=9346ms  RAM=43 MB
+  [mobile_depths333_embed30_numhead222_onnx_int8/single]  PSNR-L=43.48  PSNR-μ=32.74  SSIM-L=0.9904  SSIM-μ=0.9587  forward=8616ms  e2e=8688ms  RAM=5806 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/metrics.json
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=45.49  PSNR-μ=20.70  SSIM-L=0.9652  SSIM-μ=0.8763  forward=882ms  e2e=946ms  RAM=0 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=55.90  PSNR-μ=47.19  SSIM-L=0.9991  SSIM-μ=0.9966  forward=1534ms  e2e=1667ms  RAM=1193 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed48_numhead333/metrics.json
+  [mobile_depths333_embed48_numhead333_onnx/patch-256]  PSNR-L=45.49  PSNR-μ=20.70  SSIM-L=0.9652  SSIM-μ=0.8763  forward=11368ms  e2e=11431ms  RAM=0 MB
+  [mobile_depths333_embed48_numhead333_onnx/single]  PSNR-L=55.90  PSNR-μ=47.19  SSIM-L=0.9991  SSIM-μ=0.9966  forward=10698ms  e2e=10769ms  RAM=7259 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed48_numhead333_onnx/metrics.json
+  [mobile_depths333_embed48_numhead333_onnx_int8/patch-256]  PSNR-L=45.29  PSNR-μ=20.64  SSIM-L=0.9630  SSIM-μ=0.8689  forward=12963ms  e2e=13027ms  RAM=12 MB
+  [mobile_depths333_embed48_numhead333_onnx_int8/single]  PSNR-L=53.64  PSNR-μ=38.11  SSIM-L=0.9975  SSIM-μ=0.9394  forward=12504ms  e2e=12575ms  RAM=7867 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/metrics.json
+  [mobile_depths444_embed48/patch-256]  PSNR-L=45.53  PSNR-μ=20.80  SSIM-L=0.9661  SSIM-μ=0.8774  forward=1224ms  e2e=1291ms  RAM=0 MB
+  [mobile_depths444_embed48/single]  PSNR-L=57.41  PSNR-μ=50.18  SSIM-L=0.9992  SSIM-μ=0.9972  forward=1897ms  e2e=2045ms  RAM=1193 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths444_embed48/metrics.json
+  [mobile_depths444_embed48_onnx/patch-256]  PSNR-L=45.53  PSNR-μ=20.80  SSIM-L=0.9661  SSIM-μ=0.8774  forward=21282ms  e2e=21344ms  RAM=0 MB
+  [mobile_depths444_embed48_onnx/single]  PSNR-L=57.41  PSNR-μ=50.19  SSIM-L=0.9992  SSIM-μ=0.9972  forward=16556ms  e2e=16628ms  RAM=9570 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths444_embed48_onnx/metrics.json
+  [mobile_depths444_embed48_onnx_int8/patch-256]  PSNR-L=45.30  PSNR-μ=20.71  SSIM-L=0.9648  SSIM-μ=0.8694  forward=20228ms  e2e=20295ms  RAM=52 MB
+  [mobile_depths444_embed48_onnx_int8/single]  PSNR-L=54.80  PSNR-μ=40.22  SSIM-L=0.9981  SSIM-μ=0.9561  forward=18655ms  e2e=18724ms  RAM=10634 MB
+  [SAVED] metrics.json → result/tif/1/mobile_depths444_embed48_onnx_int8/metrics.json
+
+  Toplam karşılaştırma: 36
+
+======================================================
+[INFO] Step 6: Exporting Results
+=====================================================
+
+
+  SONUÇ TABLOSU (GT: dataset/.../gt.hdr)
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Image Set  Model                                          Architecture            Config diff                                          Process    PSNR-L   PSNR-μ   SSIM-L  SSIM-μ  Fwd(ms)     E2E(ms)     RAM(MB)
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          baseline                                       hdr_transformer_base    (same as baseline)                                   patch-256  45.7743  20.7782  0.9663  0.8769  3828.9000   3895.8000   105    
+  1          baseline                                       hdr_transformer_base    (same as baseline)                                   single     57.9213  49.8780  0.9992  0.9972  3291.0000   3374.5000   1656   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          baseline_onnx                                  hdr_transformer_base    (same as baseline)                                   patch-256  45.7749  20.7780  0.9662  0.8769  35671.4000  35738.0000  82     
+  1          baseline_onnx                                  hdr_transformer_base    (same as baseline)                                   single     57.9242  49.8550  0.9992  0.9972  29235.2000  29316.0000  11391  
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          baseline_onnx_int8                             hdr_transformer_base    (same as baseline)                                   patch-256  45.5685  20.8056  0.9663  0.8746  31514.1000  31582.2000  16     
+  1          baseline_onnx_int8                             hdr_transformer_base    (same as baseline)                                   single     55.2664  44.1577  0.9985  0.9923  30104.9000  30179.4000  12935  
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths333_embed30                              hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  45.3079  20.7261  0.9655  0.8760  1190.6000   1257.1000   0      
+  1          depths333_embed30                              hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     54.5490  43.3862  0.9989  0.9947  1546.0000   1622.2000   1195   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths333_embed30_onnx                         hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  45.3065  20.7261  0.9655  0.8760  15657.7000  15726.9000  92     
+  1          depths333_embed30_onnx                         hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     54.5490  43.3861  0.9989  0.9947  10899.8000  10971.3000  8460   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths333_embed30_onnx_int8                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       patch-256  45.2314  20.7044  0.9645  0.8753  14459.7000  14522.7000  3      
+  1          depths333_embed30_onnx_int8                    hdr_transformer_base    embed_dim=30, depths=[3, 3, 3]                       single     54.1980  38.8189  0.9987  0.9877  12269.3000  12342.6000  8814   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths444                                      hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  45.4207  20.6674  0.9644  0.8761  1498.0000   1569.8000   0      
+  1          depths444                                      hdr_transformer_base    depths=[4, 4, 4]                                     single     53.7242  41.8316  0.9988  0.9952  1865.8000   2043.9000   1193   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths444_onnx                                 hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  45.4208  20.6675  0.9644  0.8760  23639.7000  23704.9000  0      
+  1          depths444_onnx                                 hdr_transformer_base    depths=[4, 4, 4]                                     single     53.7271  41.8096  0.9988  0.9952  19910.0000  19980.4000  11276  
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          depths444_onnx_int8                            hdr_transformer_base    depths=[4, 4, 4]                                     patch-256  45.3014  20.6225  0.9633  0.8746  21891.3000  21953.9000  0      
+  1          depths444_onnx_int8                            hdr_transformer_base    depths=[4, 4, 4]                                     single     53.2616  38.6872  0.9985  0.9895  21396.8000  21469.4000  12870  
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed30_numhead222            hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  41.8951  20.2467  0.9564  0.8535  1093.6000   1156.3000   0      
+  1          mobile_depths333_embed30_numhead222            hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     43.8451  33.3819  0.9918  0.9672  1483.0000   1625.1000   1103   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed30_numhead222_onnx       hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  41.8930  20.2470  0.9564  0.8535  8532.5000   8597.5000   2      
+  1          mobile_depths333_embed30_numhead222_onnx       hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     43.8400  33.3675  0.9918  0.9672  7570.5000   7641.9000   5770   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed30_numhead222_onnx_int8  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  patch-256  41.6932  20.3521  0.9571  0.8517  9281.3000   9346.0000   43     
+  1          mobile_depths333_embed30_numhead222_onnx_int8  hdr_transformer_mobile  embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]  single     43.4768  32.7425  0.9904  0.9587  8616.1000   8688.2000   5806   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed48_numhead333            hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  45.4918  20.6957  0.9652  0.8763  881.9000    945.7000    0      
+  1          mobile_depths333_embed48_numhead333            hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     55.8977  47.1936  0.9991  0.9966  1534.0000   1667.4000   1193   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed48_numhead333_onnx       hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  45.4929  20.6958  0.9652  0.8763  11367.5000  11431.1000  0      
+  1          mobile_depths333_embed48_numhead333_onnx       hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     55.8975  47.1897  0.9991  0.9966  10698.1000  10769.4000  7259   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths333_embed48_numhead333_onnx_int8  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  patch-256  45.2865  20.6416  0.9630  0.8689  12962.9000  13027.0000  12     
+  1          mobile_depths333_embed48_numhead333_onnx_int8  hdr_transformer_mobile  embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]  single     53.6391  38.1073  0.9975  0.9394  12504.3000  12574.6000  7867   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths444_embed48                       hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  45.5300  20.7950  0.9661  0.8774  1224.2000   1290.9000   0      
+  1          mobile_depths444_embed48                       hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     57.4144  50.1840  0.9992  0.9972  1897.4000   2045.2000   1193   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths444_embed48_onnx                  hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  45.5295  20.7953  0.9661  0.8774  21281.8000  21343.6000  0      
+  1          mobile_depths444_embed48_onnx                  hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     57.4130  50.1880  0.9992  0.9972  16555.5000  16628.4000  9570   
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          mobile_depths444_embed48_onnx_int8             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       patch-256  45.3050  20.7058  0.9648  0.8694  20228.0000  20295.3000  52     
+  1          mobile_depths444_embed48_onnx_int8             hdr_transformer_mobile  embed_dim=48, depths=[4, 4, 4]                       single     54.7996  40.2208  0.9981  0.9561  18654.7000  18723.8000  10634  
+  ---------  ---------------------------------------------  ----------------------  ---------------------------------------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  [SAVED] CSV  → output/results_20260512_011310.csv
+  [SAVED] JSON → output/results_20260512_011310.json
+  [SAVED] HTML → output/results_20260512_011310.html
+
+  Toplam: 36 karşılaştırma kaydedildi
+[INFO] Benchmark Completed!

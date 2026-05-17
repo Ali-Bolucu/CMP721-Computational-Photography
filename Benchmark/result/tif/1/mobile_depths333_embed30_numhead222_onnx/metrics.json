@@ -1,0 +1,22 @@
+{
+  "model": "mobile_depths333_embed30_numhead222_onnx",
+  "image_set": "1",
+  "format": "tif",
+  "ground_truth": "dataset/tif/1/gt.hdr",
+  "metrics": {
+    "output_patch256": {
+      "psnr_l": 41.893,
+      "psnr_mu": 20.247,
+      "ssim_l": 0.9564,
+      "ssim_mu": 0.8535,
+      "limit_exceeded": false
+    },
+    "output_single": {
+      "psnr_l": 43.84,
+      "psnr_mu": 33.3675,
+      "ssim_l": 0.9918,
+      "ssim_mu": 0.9672,
+      "limit_exceeded": false
+    }
+  }
+}

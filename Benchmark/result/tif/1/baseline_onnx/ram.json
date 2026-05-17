@@ -1,0 +1,12 @@
+{
+  "output_single": {
+    "ram_mb": 11390.8,
+    "estimated": false,
+    "limit_exceeded": false
+  },
+  "output_patch256": {
+    "ram_mb": 81.8,
+    "estimated": false,
+    "limit_exceeded": false
+  }
+}

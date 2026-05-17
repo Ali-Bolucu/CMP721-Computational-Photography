@@ -1,0 +1,139 @@
+[INFO] Running Benchmark...
+
+======================================================
+[INFO] Step 1: Preprocessing
+===================================================== 
+
+[INFO] Loaded benchmark_config.yaml
+[INFO] Loaded format_config.yaml
+[INFO] Loaded model_registry.yaml
+
+======================================================
+[INFO] Step 2: Loading Models
+=====================================================
+
+baseline
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths444
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+depths333_embed30
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed30_numhead222
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths333_embed48_numhead333
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+mobile_depths444_embed48
+  ├─ PyTorch    [✓] checkpoint + architecture
+  └─ ONNX       [✓]
+
+[INFO] All 12 variant(s) ready!
+
+[INFO] Testing Model Loading...
+[DEBUG] [✓] baseline (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths444 (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths333_embed30 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed30_numhead222 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed48_numhead333 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths444_embed48 (PyTorch): Model loaded successfully
+
+======================================================
+[INFO] Step 3: Loading Dataset
+=====================================================
+
+[INFO] Validating Dataset Structure...
+
+TIF
+  └─ [✓] 1                    | (✓) images: 3 | (✓) exposure: [src: txt] [0, 3, 6]
+
+JPEG
+  └─ [✗] Image set klasörü bulunamadı
+
+DNG
+  └─ [✗] Image set klasörü bulunamadı
+
+[INFO] Dataset validation passed! ✓
+
+======================================================
+[INFO] Step 4: Testing Model Inference
+=====================================================
+
+[INFO] Inference Method    : BOTH
+[INFO] Patch Sizes         : [256]  Overlap: 32px
+[INFO] Histogram Matching  : ENABLED
+[INFO] Tonemapped JPG      : ENABLED (gamma={TM_GAMMA}, exp={TM_EXPO})
+[INFO] 1 gecerli dataset bulundu
+
+
+======================================================
+[DATASET] tif/1
+======================================================
+    Exposure ordering: ['0.000000', '3.000000', '6.000000']
+  [LOAD] Loading images...
+    - 1.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 2.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 3.tif: (1000, 1500, 3) (W=1500, H=1000)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 1500x1000  ->  Padded: 1504x1000 (8-aligned)
+    - Image 1: padded (top=0, bottom=0, left=2, right=2)
+    - Image 2: padded (top=0, bottom=0, left=2, right=2)
+    - Image 3: padded (top=0, bottom=0, left=2, right=2)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 1500x1000  ->  Padded: 1536x1024 (256-aligned)
+    - Image 1: padded (top=12, bottom=12, left=18, right=18)
+    - Image 2: padded (top=12, bottom=12, left=18, right=18)
+    - Image 3: padded (top=12, bottom=12, left=18, right=18)
+    Total patches: 31 per image
+
+  [MODEL] baseline
+  [✓] Model yuklendi: baseline (CUDA)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+[ERROR] Inference test failed: CUDA out of memory. Tried to allocate 346.00 MiB. GPU 0 has a total capacity of 15.44 GiB of which 412.94 MiB is free. Process 63605 has 11.27 GiB memory in use. Including non-PyTorch memory, this process has 802.00 MiB memory in use. Of the allocated memory 523.28 MiB is allocated by PyTorch, and 12.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 560, in run_inference_test
+    (pred_np, ms), peak_mb = _measure_peak_ram_mb(_run_single)
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 85, in _measure_peak_ram_mb
+    result = fn()
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 557, in _run_single
+    pred_padded_, ms_ = engine.run_forward(model, device, _padded_s)
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 218, in run_forward
+    out = model(x1, x2, x3)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ali/Desktop/BENCHMARK/./architecture/hdr_transformer_base.py", line 590, in forward
+    f2 = self.conv_f2(x2)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 553, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/home/ali/miniconda3/envs/hdr_transformer_pytorch/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 548, in _conv_forward
+    return F.conv2d(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 346.00 MiB. GPU 0 has a total capacity of 15.44 GiB of which 412.94 MiB is free. Process 63605 has 11.27 GiB memory in use. Including non-PyTorch memory, this process has 802.00 MiB memory in use. Of the allocated memory 523.28 MiB is allocated by PyTorch, and 12.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] tif/1
+  [GT] dataset/tif/1/gt.hdr  shape=(1000, 1500, 3)  range=[0.000, 1.000]
+
+  Toplam karşılaştırma: 0
+
+======================================================
+[INFO] Step 6: Exporting Results
+=====================================================
+
+  [WARNING] Kaydedilecek sonuç yok
+[INFO] Benchmark Completed!

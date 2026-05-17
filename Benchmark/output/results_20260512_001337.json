@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "timestamp": "2026-05-12T00:13:37.995570",
+    "ground_truth": "dataset/<format>/<set>/gt.hdr",
+    "total_rows": 2
+  },
+  "results": [
+    {
+      "format": "tif",
+      "image_set": "1",
+      "model": "baseline",
+      "architecture": "hdr_transformer_base",
+      "config_diff": "(same as baseline)",
+      "process_type": "patch-256",
+      "psnr_l": 45.7749,
+      "psnr_mu": 20.778,
+      "ssim_l": 0.9662,
+      "ssim_mu": 0.8769,
+      "time_ms": 38341.4,
+      "e2e_ms": 38405.5,
+      "ram_mb": 724.7,
+      "ram_estimated": false,
+      "limit_exceeded": false
+    },
+    {
+      "format": "tif",
+      "image_set": "1",
+      "model": "baseline",
+      "architecture": "hdr_transformer_base",
+      "config_diff": "(same as baseline)",
+      "process_type": "single",
+      "psnr_l": 57.9242,
+      "psnr_mu": 49.855,
+      "ssim_l": 0.9992,
+      "ssim_mu": 0.9972,
+      "time_ms": 33064.8,
+      "e2e_ms": 33133.9,
+      "ram_mb": 10637.3,
+      "ram_estimated": false,
+      "limit_exceeded": false
+    }
+  ]
+}

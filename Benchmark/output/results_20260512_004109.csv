@@ -1,0 +1,25 @@
+format,image_set,model,architecture,config_diff,process_type,psnr_l,psnr_mu,ssim_l,ssim_mu,time_ms,e2e_ms,ram_mb,ram_estimated,limit_exceeded
+tif,1,baseline,hdr_transformer_base,(same as baseline),patch-256,45.7749,20.778,0.9662,0.8769,39152.0,39215.2,712.3,False,False
+tif,1,baseline,hdr_transformer_base,(same as baseline),single,57.9242,49.855,0.9992,0.9972,33958.3,34029.4,10646.9,False,False
+tif,1,baseline_onnx,hdr_transformer_base,(same as baseline),patch-256,45.7749,20.778,0.9662,0.8769,27746.2,27809.5,0.0,False,False
+tif,1,baseline_onnx,hdr_transformer_base,(same as baseline),single,57.9242,49.855,0.9992,0.9972,26817.3,26883.2,11345.8,False,False
+tif,1,depths333_embed30,hdr_transformer_base,"embed_dim=30, depths=[3, 3, 3]",patch-256,45.3065,20.7261,0.9655,0.876,14471.6,14529.7,199.1,False,False
+tif,1,depths333_embed30,hdr_transformer_base,"embed_dim=30, depths=[3, 3, 3]",single,54.549,43.3861,0.9989,0.9947,13286.6,13354.2,7683.9,False,False
+tif,1,depths333_embed30_onnx,hdr_transformer_base,"embed_dim=30, depths=[3, 3, 3]",patch-256,45.3065,20.7261,0.9655,0.876,11627.3,11689.9,75.9,False,False
+tif,1,depths333_embed30_onnx,hdr_transformer_base,"embed_dim=30, depths=[3, 3, 3]",single,54.549,43.3861,0.9989,0.9947,10133.0,10198.9,8416.3,False,False
+tif,1,depths444,hdr_transformer_base,"depths=[4, 4, 4]",patch-256,45.4208,20.6675,0.9644,0.876,28111.3,28172.9,456.2,False,False
+tif,1,depths444,hdr_transformer_base,"depths=[4, 4, 4]",single,53.7271,41.8097,0.9988,0.9952,23759.4,23828.9,10587.8,False,False
+tif,1,depths444_onnx,hdr_transformer_base,"depths=[4, 4, 4]",patch-256,45.4208,20.6675,0.9644,0.876,19464.7,19526.7,1.7,False,False
+tif,1,depths444_onnx,hdr_transformer_base,"depths=[4, 4, 4]",single,53.7271,41.8096,0.9988,0.9952,18705.7,18778.0,11313.1,False,False
+tif,1,mobile_depths333_embed30_numhead222,hdr_transformer_mobile,"embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]",patch-256,41.893,20.247,0.9564,0.8535,7856.1,7919.4,161.3,False,False
+tif,1,mobile_depths333_embed30_numhead222,hdr_transformer_mobile,"embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]",single,43.84,33.3675,0.9918,0.9672,10247.8,10311.9,4748.8,False,False
+tif,1,mobile_depths333_embed30_numhead222_onnx,hdr_transformer_mobile,"embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]",patch-256,41.893,20.247,0.9564,0.8535,6041.5,6104.5,10.0,False,False
+tif,1,mobile_depths333_embed30_numhead222_onnx,hdr_transformer_mobile,"embed_dim=30, depths=[3, 3, 3], num_heads=[2, 2, 2]",single,43.84,33.3675,0.9918,0.9672,6789.9,6859.2,5823.0,False,False
+tif,1,mobile_depths333_embed48_numhead333,hdr_transformer_mobile,"embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]",patch-256,45.4926,20.6958,0.9652,0.8763,12417.5,12475.4,364.5,False,False
+tif,1,mobile_depths333_embed48_numhead333,hdr_transformer_mobile,"embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]",single,55.898,47.1899,0.9991,0.9966,13803.2,13870.0,6921.5,False,False
+tif,1,mobile_depths333_embed48_numhead333_onnx,hdr_transformer_mobile,"embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]",patch-256,45.4929,20.6958,0.9652,0.8763,8562.0,8624.7,0.0,False,False
+tif,1,mobile_depths333_embed48_numhead333_onnx,hdr_transformer_mobile,"embed_dim=48, depths=[3, 3, 3], num_heads=[3, 3, 3]",single,55.8975,47.1897,0.9991,0.9966,10352.8,10420.3,7277.8,False,False
+tif,1,mobile_depths444_embed48,hdr_transformer_mobile,"embed_dim=48, depths=[4, 4, 4]",patch-256,45.5294,20.7953,0.9661,0.8774,25032.8,25090.1,416.0,False,False
+tif,1,mobile_depths444_embed48,hdr_transformer_mobile,"embed_dim=48, depths=[4, 4, 4]",single,57.4162,50.1796,0.9992,0.9972,21280.4,21341.8,9388.0,False,False
+tif,1,mobile_depths444_embed48_onnx,hdr_transformer_mobile,"embed_dim=48, depths=[4, 4, 4]",patch-256,45.5295,20.7953,0.9661,0.8774,21325.1,21387.1,0.0,False,False
+tif,1,mobile_depths444_embed48_onnx,hdr_transformer_mobile,"embed_dim=48, depths=[4, 4, 4]",single,57.413,50.188,0.9992,0.9972,17407.7,17477.4,9572.1,False,False

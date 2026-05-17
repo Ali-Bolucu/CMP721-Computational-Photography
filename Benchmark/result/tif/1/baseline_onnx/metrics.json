@@ -1,0 +1,22 @@
+{
+  "model": "baseline_onnx",
+  "image_set": "1",
+  "format": "tif",
+  "ground_truth": "dataset/tif/1/gt.hdr",
+  "metrics": {
+    "output_patch256": {
+      "psnr_l": 45.7749,
+      "psnr_mu": 20.778,
+      "ssim_l": 0.9662,
+      "ssim_mu": 0.8769,
+      "limit_exceeded": false
+    },
+    "output_single": {
+      "psnr_l": 57.9242,
+      "psnr_mu": 49.855,
+      "ssim_l": 0.9992,
+      "ssim_mu": 0.9972,
+      "limit_exceeded": false
+    }
+  }
+}

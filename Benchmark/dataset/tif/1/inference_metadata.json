@@ -1,0 +1,64 @@
+{
+  "method": "both",
+  "patch_sizes": [
+    256
+  ],
+  "patch_overlap": 32,
+  "original_size": [
+    1500,
+    1000
+  ],
+  "file_format": "3.tif",
+  "exposure_source": "txt",
+  "exposures": [
+    "0.000000",
+    "3.000000",
+    "6.000000"
+  ],
+  "models_tested": [
+    "baseline",
+    "depths444",
+    "depths333_embed30",
+    "mobile_depths333_embed30_numhead222",
+    "mobile_depths333_embed48_numhead333",
+    "mobile_depths444_embed48"
+  ],
+  "saved_files": [
+    "result/tif/1/baseline/output_single.hdr",
+    "result/tif/1/baseline/output_patch256.hdr",
+    "result/tif/1/baseline_onnx/output_single.hdr",
+    "result/tif/1/baseline_onnx/output_patch256.hdr",
+    "result/tif/1/baseline_onnx_int8/output_single.hdr",
+    "result/tif/1/baseline_onnx_int8/output_patch256.hdr",
+    "result/tif/1/depths444/output_single.hdr",
+    "result/tif/1/depths444/output_patch256.hdr",
+    "result/tif/1/depths444_onnx/output_single.hdr",
+    "result/tif/1/depths444_onnx/output_patch256.hdr",
+    "result/tif/1/depths444_onnx_int8/output_single.hdr",
+    "result/tif/1/depths444_onnx_int8/output_patch256.hdr",
+    "result/tif/1/depths333_embed30/output_single.hdr",
+    "result/tif/1/depths333_embed30/output_patch256.hdr",
+    "result/tif/1/depths333_embed30_onnx/output_single.hdr",
+    "result/tif/1/depths333_embed30_onnx/output_patch256.hdr",
+    "result/tif/1/depths333_embed30_onnx_int8/output_single.hdr",
+    "result/tif/1/depths333_embed30_onnx_int8/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222_onnx/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed30_numhead222_onnx_int8/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333_onnx/output_patch256.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_single.hdr",
+    "result/tif/1/mobile_depths333_embed48_numhead333_onnx_int8/output_patch256.hdr",
+    "result/tif/1/mobile_depths444_embed48/output_single.hdr",
+    "result/tif/1/mobile_depths444_embed48/output_patch256.hdr",
+    "result/tif/1/mobile_depths444_embed48_onnx/output_single.hdr",
+    "result/tif/1/mobile_depths444_embed48_onnx/output_patch256.hdr",
+    "result/tif/1/mobile_depths444_embed48_onnx_int8/output_single.hdr",
+    "result/tif/1/mobile_depths444_embed48_onnx_int8/output_patch256.hdr"
+  ]
+}

@@ -1,0 +1,15 @@
+# Benchmark Configuration
+
+run_config:
+  dataset_base: 'dataset'       # Dataset klasörünün yolu
+
+inference:
+  device: "cuda"                 # "cuda" veya "cpu"
+  max_single_mp: 4.0            # Single-pass için max megapiksel (aşılırsa atlanır)
+  histogram_matching: true      # Patch modunda global referans + histogram matching (false = sadece patch)
+
+tonemapping:
+  enabled: true                 # HDR çıktıları tone-map edip JPG olarak da kaydet
+  gamma: 2.2                    # Gamma düzültme değeri
+  exposure: 1.0                 # Parlaklık çarpanı (1.0 = normal, 2.0 = 2x parlak)
+  quality: 95                   # JPEG kalitesi (0-100)

@@ -1,0 +1,26 @@
+################################### Format Configuration #####################################
+
+formats:
+  tif:
+    name: "TIFF"
+    extensions: ['.tif', '.tiff']
+    bit_depths: [8, 16, 32]
+    max_quality: 'lossless'
+    description: "Tagged Image File Format - lossless compression"
+    
+  jpeg:
+    name: "JPEG"
+    extensions: ['.jpg', '.jpeg']
+    bit_depths: [8]
+    description: "JPEG - lossy compression, fast processing"
+
+  dng:
+    name: "DNG"
+    extensions: ['.dng']
+    bit_depths: [16]
+    sensitivity: 'iso'
+    requires_freeimage: true
+    description: "Adobe Digital Negative - raw image format"
+
+#############################################################################################
+  

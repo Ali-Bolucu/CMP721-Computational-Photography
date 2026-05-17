@@ -1,0 +1,21 @@
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] tif/1
+  [GT] dataset/tif/1/gt.hdr  shape=(1000, 1500, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=45.77  PSNR-μ=20.78  SSIM-L=0.9663  SSIM-μ=0.8769  forward=3557ms  e2e=3621ms  RAM=94 MB
+  [baseline/single]  PSNR-L=57.92  PSNR-μ=49.88  SSIM-L=0.9992  SSIM-μ=0.9972  forward=3063ms  e2e=3142ms  RAM=1652 MB
+  [depths333_embed30/patch-256]  PSNR-L=45.31  PSNR-μ=20.73  SSIM-L=0.9655  SSIM-μ=0.8760  forward=1190ms  e2e=1252ms  RAM=0 MB
+  [depths333_embed30/single]  PSNR-L=54.55  PSNR-μ=43.39  SSIM-L=0.9989  SSIM-μ=0.9947  forward=1394ms  e2e=1468ms  RAM=1195 MB
+  [depths444/patch-256]  PSNR-L=45.42  PSNR-μ=20.67  SSIM-L=0.9644  SSIM-μ=0.8761  forward=1493ms  e2e=1555ms  RAM=0 MB
+  [depths444/single]  PSNR-L=53.72  PSNR-μ=41.83  SSIM-L=0.9988  SSIM-μ=0.9952  forward=1708ms  e2e=1889ms  RAM=1193 MB
+  [mobile_depths333_embed30_numhead222/patch-256]  PSNR-L=41.90  PSNR-μ=20.25  SSIM-L=0.9564  SSIM-μ=0.8535  forward=1563ms  e2e=1629ms  RAM=45 MB
+  [mobile_depths333_embed30_numhead222/single]  PSNR-L=43.85  PSNR-μ=33.38  SSIM-L=0.9918  SSIM-μ=0.9672  forward=1400ms  e2e=1540ms  RAM=1238 MB
+  [mobile_depths333_embed48_numhead333/patch-256]  PSNR-L=45.49  PSNR-μ=20.70  SSIM-L=0.9652  SSIM-μ=0.8763  forward=1847ms  e2e=1911ms  RAM=65 MB
+  [mobile_depths333_embed48_numhead333/single]  PSNR-L=55.90  PSNR-μ=47.19  SSIM-L=0.9991  SSIM-μ=0.9966  forward=1458ms  e2e=1591ms  RAM=1193 MB
+  [mobile_depths444_embed48/patch-256]  PSNR-L=45.53  PSNR-μ=20.80  SSIM-L=0.9661  SSIM-μ=0.8774  forward=2144ms  e2e=2208ms  RAM=56 MB
+  [mobile_depths444_embed48/single]  PSNR-L=57.41  PSNR-μ=50.18  SSIM-L=0.9992  SSIM-μ=0.9972  forward=1676ms  e2e=1830ms  RAM=1193 MB
+
+  Toplam karşılaştırma: 12

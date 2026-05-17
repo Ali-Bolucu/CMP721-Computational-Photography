@@ -1,0 +1,134 @@
+# Model Registry Configuration
+
+models:
+  baseline:
+    is_used: true
+    name: "Base Model"
+    quantization: "unquantized"
+    description: "Base Model (embed_dim=60, depths=[6,6,6], num_heads=[6,6,6])"
+    config:
+      embed_dim: 60
+      depths: [6, 6, 6]
+      num_heads: [6, 6, 6]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/base_arc_model.pth"
+        architecture:
+          name: "hdr_transformer_base"
+          file: "./architecture/hdr_transformer_base.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/base_arc_model.onnx"
+
+  depths444:
+    is_used: true
+    name: "Depth444 Model"
+    quantization: "unquantized"
+    description: "Base Depth444 Model (embed_dim=60, depths=[4,4,4], num_heads=[6,6,6])"
+    config:
+      embed_dim: 60
+      depths: [4, 4, 4]
+      num_heads: [6, 6, 6]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/base_arc_depths444.pth"
+        architecture:
+          name: "hdr_transformer_base"
+          file: "./architecture/hdr_transformer_base.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/base_arc_depths444.onnx"
+
+  depths333_embed30:
+    is_used: true
+    name: "Depth333 Embed30 Model"
+    quantization: "unquantized"
+    description: "Base Depth333 Embed30 Model (embed_dim=30, depths=[3,3,3], num_heads=[6,6,6])"
+    config:
+      embed_dim: 30
+      depths: [3, 3, 3]
+      num_heads: [6, 6, 6]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/base_arc_depths333_embed-dim30.pth"
+        architecture:
+          name: "hdr_transformer_base"
+          file: "./architecture/hdr_transformer_base.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/base_arc_depths333_embed-dim30.onnx"
+
+  mobile_depths333_embed30_numhead222:
+    is_used: true
+    name: "Mobile Depth333 Embed30 NumHead222 Model"
+    quantization: "unquantized"
+    description: "Mobile Depth333 Embed30 NumHead222 Model"
+    config:
+      embed_dim: 30
+      depths: [3, 3, 3]
+      num_heads: [2, 2, 2]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/mobile_depths-333_embed_dim-30_num_heads-222.pth"
+        architecture:
+          name: "hdr_transformer_mobile"
+          file: "./architecture/hdr_transformer_mobile.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/mobile_depths-333_embed_dim-30_num_heads-222.onnx"
+
+  mobile_depths333_embed48_numhead333:
+    is_used: true
+    name: "Mobile Depth333 Embed48 NumHead333 Model"
+    quantization: "unquantized"
+    description: "Mobile Depth333 Embed48 NumHead333 Model"
+    config:
+      embed_dim: 48
+      depths: [3, 3, 3]
+      num_heads: [3, 3, 3]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/mobile_depths-333_embed_dim-48_num_heads-333.pth"
+        architecture:
+          name: "hdr_transformer_mobile"
+          file: "./architecture/hdr_transformer_mobile.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/mobile_depths-333_embed_dim-48_num_heads-333.onnx"
+
+  mobile_depths444_embed48:
+    is_used: true
+    name: "Mobile Depth444 Embed48 Model"
+    quantization: "unquantized"
+    description: "Mobile Depth444 Embed48 Model"
+    config:
+      embed_dim: 48
+      depths: [4, 4, 4]
+      num_heads: [6, 6, 6]
+      mlp_ratio: 2
+      in_chans: 6
+    variants:
+      pytorch:
+        format: "PyTorch"
+        checkpoint: "./models/main/mobile_depths-444_embed_dim-48.pth"
+        architecture:
+          name: "hdr_transformer_mobile"
+          file: "./architecture/hdr_transformer_mobile.py"
+      onnx:
+        format: "ONNX"
+        checkpoint: "./models/onnx/mobile_depths-444_embed_dim-48.onnx"

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>HDR Benchmark Results — 20260511_234908</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    margin: 32px;
+  }
+  h1 { color: #7eb8f7; margin-bottom: 4px; }
+  .meta { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9em;
+  }
+  th {
+    background: #1a2744;
+    color: #7eb8f7;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid #2a3a6a;
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #1e1e2e;
+    white-space: nowrap;
+  }
+  tr:hover td { background: #1a1a2e; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .best {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #4ade80;
+    font-weight: bold;
+  }
+  .best-time {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #facc15;
+    font-weight: bold;
+  }
+  .ram-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #a78bfa;
+  }
+  .limit-exceeded {
+    text-align: center;
+    color: #f87171;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .model-name { font-weight: 600; color: #c0d8ff; }
+  .group-sep td {
+    padding: 4px 0;
+    background: #1a2744;
+    border: none;
+  }
+  .legend {
+    margin-top: 16px;
+    font-size: 0.8em;
+    color: #888;
+  }
+  .legend span { margin-right: 16px; }
+  .green { color: #4ade80; }
+  .yellow { color: #facc15; }
+  .purple { color: #a78bfa; }
+</style>
+</head>
+<body>
+<h1>HDR Transformer — Benchmark Results</h1>
+<p class="meta">
+  Generated: 20260511_234908 &nbsp;|&nbsp;
+  Ground Truth: <code>dataset / &lt;format&gt; / &lt;set&gt; / gt.hdr</code> &nbsp;|&nbsp;
+  Total rows: 2
+</p>
+<table>
+<thead><tr><th>Image Set</th><th>Model</th><th>Architecture</th><th>Config Diff</th><th>Process</th><th>PSNR-L ↑</th><th>PSNR-μ ↑</th><th>SSIM-L ↑</th><th>SSIM-μ ↑</th><th>Fwd (ms) ↓</th><th>E2E (ms) ↓</th><th>RAM (MB)</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">baseline</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">patch-256</td><td class="num">45.7749</td><td class="num">20.7780</td><td class="num">0.9662</td><td class="num">0.8769</td><td class="num">40761.7000</td><td class="num">40825.2000</td><td class="num ram-col">728</td></tr><tr><td class="num">1</td><td class="model-name" style="border-left:4px solid #1e3a5f">baseline</td><td class="num">hdr_transformer_base</td><td class="num">(same as baseline)</td><td class="num">single</td><td class="best">57.9242</td><td class="best">49.8550</td><td class="best">0.9992</td><td class="best">0.9972</td><td class="best-time">34513.5000</td><td class="best-time">34583.2000</td><td class="num ram-col">10629</td></tr>
+</tbody>
+</table>
+<p class="legend">
+  <span class="green">■ Green</span> = best value in column (higher is better for PSNR/SSIM) &nbsp;
+  <span class="yellow">■ Yellow</span> = fastest inference time &nbsp;
+  <span class="purple">■ Purple</span> = RAM usage (measured or estimated) &nbsp;
+  <span style="color:#f87171">■ Red italic</span> = limit exceeded (not run)
+</p>
+</body>
+</html>

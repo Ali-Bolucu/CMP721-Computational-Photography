@@ -1,0 +1,162 @@
+[INFO] Running Benchmark...
+
+======================================================
+[INFO] Step 1: Preprocessing
+===================================================== 
+
+[INFO] Loaded benchmark_config.yaml
+[INFO] Loaded format_config.yaml
+[INFO] Loaded model_registry.yaml
+
+======================================================
+[INFO] Step 2: Loading Models
+=====================================================
+
+baseline
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+depths444
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+depths333_embed30
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths333_embed30_numhead222
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths333_embed48_numhead333
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+mobile_depths444_embed48
+  ├─ PyTorch    [✓] checkpoint + architecture
+  ├─ ONNX       [✓]
+  └─ ONNX_INT8  [✓]
+
+[INFO] All 18 variant(s) ready!
+
+[INFO] Testing Model Loading...
+[DEBUG] [✓] baseline (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths444 (PyTorch): Model loaded successfully
+[DEBUG] [✓] depths333_embed30 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed30_numhead222 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths333_embed48_numhead333 (PyTorch): Model loaded successfully
+[DEBUG] [✓] mobile_depths444_embed48 (PyTorch): Model loaded successfully
+
+======================================================
+[INFO] Step 3: Loading Dataset
+=====================================================
+
+[INFO] Validating Dataset Structure...
+
+TIF
+  └─ [✓] 1                    | (✓) images: 3 | (✓) exposure: [src: txt] [0, 3, 6]
+
+JPEG
+  └─ [✗] Image set klasörü bulunamadı
+
+DNG
+  └─ [✗] Image set klasörü bulunamadı
+
+[INFO] Dataset validation passed! ✓
+
+======================================================
+[INFO] Step 4: Testing Model Inference
+=====================================================
+
+[INFO] Inference Method    : BOTH
+[INFO] Patch Sizes         : [256]  Overlap: 32px
+[INFO] Histogram Matching  : ENABLED
+[INFO] Tonemapped JPG      : ENABLED (gamma={TM_GAMMA}, exp={TM_EXPO})
+[INFO] 1 gecerli dataset bulundu
+
+
+======================================================
+[DATASET] tif/1
+======================================================
+    Exposure ordering: ['0.000000', '3.000000', '6.000000']
+  [LOAD] Loading images...
+    - 1.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 2.tif: (1000, 1500, 3) (W=1500, H=1000)
+    - 3.tif: (1000, 1500, 3) (W=1500, H=1000)
+  [METHOD: FULL-SINGLE - Original Resolution]
+    Original: 1500x1000  ->  Padded: 1504x1000 (8-aligned)
+    - Image 1: padded (top=0, bottom=0, left=2, right=2)
+    - Image 2: padded (top=0, bottom=0, left=2, right=2)
+    - Image 3: padded (top=0, bottom=0, left=2, right=2)
+
+  [METHOD: FULL-PATCH - Patch-based]
+    Patch size: 256x256, Overlap: 32px
+    Original: 1500x1000  ->  Padded: 1536x1024 (256-aligned)
+    - Image 1: padded (top=12, bottom=12, left=18, right=18)
+    - Image 2: padded (top=12, bottom=12, left=18, right=18)
+    - Image 3: padded (top=12, bottom=12, left=18, right=18)
+    Total patches: 31 per image
+
+  [MODEL] baseline  [PYTORCH]
+  [✓] Model yuklendi: baseline (CPU)
+  [FORWARD: SINGLE]
+    Input tensors: x1=[1, 6, 1000, 1504], x2=[1, 6, 1000, 1504], x3=[1, 6, 1000, 1504]
+    Output tensor: [1, 3, 1000, 1504]
+    Inference time: 33064.8 ms
+  [✓] single  1500x1000  range: [0.000, 0.966]  (forward: 33065 ms | e2e: 33134 ms)  RAM: 10637.3 MB
+  [SAVED] result/tif/1/baseline/output_single.hdr
+  [SAVED] result/tif/1/baseline/output_single.jpg (tonemapped)
+
+  [FORWARD: PATCH 256x256]
+    [GLOBAL REF] Running 256x256 reference pass...
+    Input tensors: x1=[1, 6, 256, 256], x2=[1, 6, 256, 256], x3=[1, 6, 256, 256]
+    Output tensor: [1, 3, 256, 256]
+    Inference time: 1221.9 ms
+    [GLOBAL REF] Done in 1221.9 ms  range: [0.000, 0.442]
+    Running 31 patches through model...
+    Total patch inference time: 37119.5 ms
+    [PATCH OUT]  range: [0.000, 0.962]
+    [MATCHED]    After matching:  range: [0.003, 0.998]
+  [✓] patch256  1500x1000  range: [0.003, 0.998]  (forward: 38341 ms | e2e: 38405 ms)  RAM: 724.7 MB
+  [SAVED] result/tif/1/baseline/output_patch256.hdr
+  [SAVED] result/tif/1/baseline/output_patch256.jpg (tonemapped)
+
+
+  [MODEL] baseline  [ONNX]
+[ERROR] Inference test failed: 'InferenceEngine' object has no attribute 'load_model_onnx'
+Traceback (most recent call last):
+  File "/home/ali/Desktop/BENCHMARK/src/inference.py", line 562, in run_inference_test
+    model, device = engine.load_model_onnx(model_name, variant_key)
+AttributeError: 'InferenceEngine' object has no attribute 'load_model_onnx'
+
+
+======================================================
+[INFO] Step 5: Calculating Metrics
+=====================================================
+
+[IMAGE SET] tif/1
+  [GT] dataset/tif/1/gt.hdr  shape=(1000, 1500, 3)  range=[0.000, 1.000]
+  [baseline/patch-256]  PSNR-L=45.77  PSNR-μ=20.78  SSIM-L=0.9662  SSIM-μ=0.8769  forward=38341ms  e2e=38406ms  RAM=725 MB
+  [baseline/single]  PSNR-L=57.92  PSNR-μ=49.85  SSIM-L=0.9992  SSIM-μ=0.9972  forward=33065ms  e2e=33134ms  RAM=10637 MB
+  [SAVED] metrics.json → result/tif/1/baseline/metrics.json
+
+  Toplam karşılaştırma: 2
+
+======================================================
+[INFO] Step 6: Exporting Results
+=====================================================
+
+
+  SONUÇ TABLOSU (GT: dataset/.../gt.hdr)
+  ---------  --------  --------------------  ------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  Image Set  Model     Architecture          Config diff         Process    PSNR-L   PSNR-μ   SSIM-L  SSIM-μ  Fwd(ms)     E2E(ms)     RAM(MB)
+  ---------  --------  --------------------  ------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  1          baseline  hdr_transformer_base  (same as baseline)  patch-256  45.7749  20.7780  0.9662  0.8769  38341.4000  38405.5000  725    
+  1          baseline  hdr_transformer_base  (same as baseline)  single     57.9242  49.8550  0.9992  0.9972  33064.8000  33133.9000  10637  
+  ---------  --------  --------------------  ------------------  ---------  -------  -------  ------  ------  ----------  ----------  -------
+  [SAVED] CSV  → output/results_20260512_001337.csv
+  [SAVED] JSON → output/results_20260512_001337.json
+  [SAVED] HTML → output/results_20260512_001337.html
+
+  Toplam: 2 karşılaştırma kaydedildi
+[INFO] Benchmark Completed!
